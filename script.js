@@ -1,0 +1,345 @@
+/* ==========================================================================
+   PERSONALIZATION CONFIG - Edit everything here!
+   ========================================================================== */
+const CONFIG = {
+  recipientName: "AMMU",
+  senderName: "With all my love ♡",
+
+  wishes: [
+    {
+      icon: "🌸",
+      text: "May this year bring you gentle mornings, bright afternoons, and dreams that softly come true."
+    },
+    {
+      icon: "✨",
+      text: "You deserve every bit of joy, laughter, and warmth that you so effortlessly give to others."
+    },
+    {
+      icon: "🌷",
+      text: "Here's to another year of unforgettable memories, quiet peace, and reasons to smile."
+    },
+    {
+      icon: "💖",
+      text: "Never forget how deeply you are appreciated, celebrated, and loved—today and always."
+    }
+  ],
+
+  memories: [
+    { image: "images/memory-1.svg", caption: "Golden hour & endless laughs" },
+    { image: "images/memory-2.svg", caption: "Our favorite little café" },
+    { image: "images/memory-3.svg", caption: "Chasing sunsets together" },
+    { image: "images/memory-4.svg", caption: "Silly moments I'll always treasure" },
+    { image: "images/memory-5.svg", caption: "A day full of sunshine" },
+    { image: "images/memory-6.svg", caption: "Here's to many more ♡" }
+  ],
+
+  letterText:
+    "On your special day, I just want you to know...\n" +
+    "You are kind, you are beautiful, you are enough.\n" +
+    "Thank you for being you and for making life brighter just by existing.\n" +
+    "I hope all your dreams come true and you always feel loved, today and always. ♡\n" +
+    "Happy Birthday once again! With lots of love,",
+
+  finalSurpriseMessage:
+    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! 🎉♡"
+};
+
+/* ==========================================================================
+   App Initialization
+   ========================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise"];
+  let currentIndex = 0;
+
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Populate personalized content from CONFIG
+  hydrateContent();
+
+  // Initialize subtle floating petals & hearts
+  if (!prefersReducedMotion) {
+    initFloatingBackground();
+  }
+
+  // Navigation listeners
+  document.querySelectorAll("[data-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      goToPage(btn.dataset.nav);
+    });
+  });
+
+  const homeCta = document.getElementById("home-cta");
+  if (homeCta) {
+    homeCta.addEventListener("click", () => goToPage("wishes"));
+  }
+
+  // Keyboard navigation (Left / Right arrows, Escape for lightbox)
+  document.addEventListener("keydown", (e) => {
+    const lightbox = document.getElementById("lightbox");
+    if (e.key === "Escape" && !lightbox.hidden) {
+      closeLightbox();
+      return;
+    }
+
+    if (e.key === "ArrowRight") {
+      goToPage(PAGE_ORDER[(currentIndex + 1) % PAGE_ORDER.length]);
+    } else if (e.key === "ArrowLeft") {
+      goToPage(PAGE_ORDER[(currentIndex - 1 + PAGE_ORDER.length) % PAGE_ORDER.length]);
+    }
+  });
+
+  // Mobile swipe navigation
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      // Only trigger horizontal swipe if it's clearly horizontal
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentIndex < PAGE_ORDER.length - 1) {
+          goToPage(PAGE_ORDER[currentIndex + 1]);
+        } else if (dx > 0 && currentIndex > 0) {
+          goToPage(PAGE_ORDER[currentIndex - 1]);
+        }
+      }
+    },
+    { passive: true }
+  );
+
+  // Page switcher
+  function goToPage(pageName) {
+    const targetIndex = PAGE_ORDER.indexOf(pageName);
+    if (targetIndex === -1) return;
+    currentIndex = targetIndex;
+
+    document.querySelectorAll(".page").forEach((section) => {
+      section.classList.toggle("active", section.dataset.page === pageName);
+    });
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      const isActive = link.dataset.nav === pageName;
+      link.classList.toggle("active", isActive);
+      link.setAttribute("aria-selected", String(isActive));
+    });
+  }
+
+  // Hydrate Home, Wishes, Memories from CONFIG
+  function hydrateContent() {
+    const homeHeading = document.getElementById("home-heading");
+    if (homeHeading && CONFIG.recipientName) {
+      homeHeading.innerHTML = `Happy Birthday, <span class="recipient-name">${CONFIG.recipientName}</span>!`;
+    }
+
+    // Wishes
+    const wishesGrid = document.getElementById("wishes-grid");
+    if (wishesGrid) {
+      wishesGrid.innerHTML = CONFIG.wishes
+        .map(
+          (wish) => `
+          <article class="wish-card">
+            <span class="wish-icon" aria-hidden="true">${wish.icon}</span>
+            <p class="wish-text">${wish.text}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // Memories
+    const memoriesGrid = document.getElementById("memories-grid");
+    const tilts = ["-2.5deg", "1.8deg", "-1.5deg", "2.2deg", "-2deg", "1.5deg"];
+    if (memoriesGrid) {
+      memoriesGrid.innerHTML = CONFIG.memories
+        .map(
+          (mem, idx) => `
+          <button
+            type="button"
+            class="polaroid"
+            style="--tilt: ${tilts[idx % tilts.length]}"
+            data-img="${mem.image}"
+            data-caption="${mem.caption}"
+            aria-label="View memory: ${mem.caption}"
+          >
+            <img src="${mem.image}" alt="${mem.caption}" loading="lazy" />
+            <span class="polaroid-caption">${mem.caption}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      memoriesGrid.querySelectorAll(".polaroid").forEach((card) => {
+        card.addEventListener("click", () => {
+          openLightbox(card.dataset.img, card.dataset.caption);
+        });
+      });
+    }
+  }
+
+  // Lightbox
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxCaption = document.getElementById("lightbox-caption");
+
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxImg.alt = caption;
+    lightboxCaption.textContent = caption;
+    lightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lightboxImg.src = "";
+  }
+
+  document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
+  document.getElementById("lightbox-backdrop")?.addEventListener("click", closeLightbox);
+
+  // Letter Envelope Interaction
+  const envelopeBtn = document.getElementById("envelope-btn");
+  const letterBody = document.getElementById("letter-body");
+  const letterSignature = document.getElementById("letter-signature");
+  let letterOpened = false;
+
+  envelopeBtn?.addEventListener("click", () => {
+    if (letterOpened) return;
+    letterOpened = true;
+    envelopeBtn.classList.add("opened");
+    envelopeBtn.setAttribute("aria-expanded", "true");
+
+    const lines = CONFIG.letterText.split("\n");
+    letterBody.innerHTML = lines
+      .map((line) => `<p class="letter-line">${line}</p>`)
+      .join("");
+
+    const lineEls = letterBody.querySelectorAll(".letter-line");
+    lineEls.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add("visible");
+      }, prefersReducedMotion ? 0 : 250 + i * 320);
+    });
+
+    setTimeout(() => {
+      letterSignature.textContent = CONFIG.senderName;
+    }, prefersReducedMotion ? 0 : 250 + lineEls.length * 320);
+  });
+
+  // Surprise Page: Blow out candles + Confetti & Petal Burst
+  const surpriseBtn = document.getElementById("surprise-btn");
+  const candlesEl = document.getElementById("cake-candles");
+  const finalMsgEl = document.getElementById("final-message");
+  let surpriseTriggered = false;
+
+  surpriseBtn?.addEventListener("click", () => {
+    if (!surpriseTriggered) {
+      surpriseTriggered = true;
+      candlesEl?.classList.add("blown-out");
+      finalMsgEl.textContent = CONFIG.finalSurpriseMessage;
+      finalMsgEl.hidden = false;
+    }
+    if (!prefersReducedMotion) {
+      launchConfetti();
+    }
+  });
+
+  // Music Toggle
+  const musicBtn = document.getElementById("music-toggle");
+  const bgMusic = document.getElementById("bg-music");
+
+  musicBtn?.addEventListener("click", async () => {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+        musicBtn.classList.add("playing");
+        musicBtn.setAttribute("aria-pressed", "true");
+      } catch {
+        // Audio file may not exist yet; fail gracefully
+        musicBtn.title = "Add audio/birthday-song.mp3 to enable music";
+      }
+    } else {
+      bgMusic.pause();
+      musicBtn.classList.remove("playing");
+      musicBtn.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  // Floating Petals & Hearts Background
+  function initFloatingBackground() {
+    const container = document.getElementById("floating-bg");
+    if (!container) return;
+    const symbols = ["🌸", "♡", "✿", "❀"];
+    const count = 14;
+
+    for (let i = 0; i < count; i++) {
+      const span = document.createElement("span");
+      span.className = "floating-particle";
+      span.textContent = symbols[i % symbols.length];
+      span.style.left = `${Math.random() * 100}vw`;
+      span.style.fontSize = `${0.85 + Math.random() * 0.9}rem`;
+      span.style.animationDuration = `${10 + Math.random() * 10}s`;
+      span.style.animationDelay = `${Math.random() * 8}s`;
+      container.appendChild(span);
+    }
+  }
+
+  // Confetti & Petal Burst Canvas
+  function launchConfetti() {
+    const canvas = document.getElementById("confetti-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ["#f48fb1", "#ffd6e0", "#fff4ee", "#f8bbd0", "#e07693", "#ffe082"];
+    const pieces = Array.from({ length: 90 }, () => ({
+      x: canvas.width / 2 + (Math.random() - 0.5) * 200,
+      y: canvas.height / 2,
+      vx: (Math.random() - 0.5) * 12,
+      vy: -Math.random() * 10 - 3,
+      size: 5 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.2
+    }));
+
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.22; // gravity
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      });
+
+      frame++;
+      if (frame < 140) {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+});

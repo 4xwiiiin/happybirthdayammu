@@ -1,0 +1,992 @@
+/* ==========================================================================
+   Birthday Wishes - Romantic Pastel Pink Single-Page App
+   Zero-scroll 100vw x 100dvh layout
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --bg-start: #fde4ea;
+  --bg-end: #f9c9d4;
+  --text-rose: #a0455f;
+  --text-deep: #6e263b;
+  --cream: #fff4ee;
+  --cream-soft: rgba(255, 244, 238, 0.88);
+  --pink-pill: #e07693;
+  --pink-accent: #c95b78;
+  --pink-glow: rgba(224, 118, 147, 0.45);
+  --dark-rose-start: #3c1522;
+  --dark-rose-end: #1f0a12;
+  --shadow-soft: 0 12px 32px rgba(160, 69, 95, 0.14);
+  --shadow-card: 0 8px 24px rgba(160, 69, 95, 0.12);
+
+  /* Typography */
+  --font-script: "Great Vibes", cursive;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-caps: "Cinzel", Georgia, serif;
+
+  /* Transitions */
+  --transition-page: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--text-rose);
+  background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--pink-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Floating Background Petals & Hearts
+   ========================================================================== */
+.floating-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: -10vh;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(30px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Frosted-Glass Pill Navigation Bar
+   ========================================================================== */
+.nav-wrapper {
+  position: fixed;
+  top: clamp(0.6rem, 2vh, 1.15rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(95vw, 1180px);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(255, 244, 246, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 28px rgba(160, 69, 95, 0.1);
+}
+
+.nav-logo {
+  font-family: var(--font-script);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  color: var(--text-deep);
+  white-space: nowrap;
+  padding: 0.15rem 0.4rem;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  gap: clamp(0.15rem, 0.8vw, 0.5rem);
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: clamp(0.88rem, 1.3vw, 1.05rem);
+  font-style: italic;
+  font-weight: 500;
+  padding: 0.38rem clamp(0.65rem, 1.6vw, 1.2rem);
+  border-radius: 999px;
+  color: var(--text-deep);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(242, 181, 196, 0.28);
+}
+
+.nav-link.active {
+  background: #f2b5c4;
+  color: var(--text-deep);
+  box-shadow: 0 4px 12px rgba(224, 118, 147, 0.25);
+}
+
+.nav-rose {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Pages Container & Transitions
+   ========================================================================== */
+.pages-container {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 2;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(4.2rem, 10vh, 5.8rem) clamp(1rem, 4vw, 3rem) clamp(1.2rem, 3vh, 2.2rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity var(--transition-page), transform var(--transition-page);
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.page-inner {
+  width: min(100%, 1080px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.2vh, 1.6rem);
+}
+
+/* Shared Typography */
+.small-caps-label {
+  font-family: var(--font-caps);
+  font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pink-accent);
+}
+
+.script-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--text-deep);
+}
+
+.recipient-name {
+  font-family: var(--font-caps);
+  font-size: 0.58em;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  vertical-align: middle;
+}
+
+.script-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-deep);
+}
+
+.section-header {
+  text-align: center;
+}
+
+/* ==========================================================================
+   PAGE 1: HOME
+   ========================================================================== */
+.home-layout {
+  width: min(100%, 1020px);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3.5rem);
+}
+
+.home-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.bouquet-card {
+  position: relative;
+  background: radial-gradient(circle, rgba(255, 244, 238, 0.75) 0%, rgba(253, 228, 234, 0) 72%);
+  padding: clamp(0.6rem, 2vh, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bouquet-img {
+  width: clamp(220px, 32vw, 390px);
+  max-height: 68dvh;
+  object-fit: cover;
+  border-radius: 24px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse at center, black 58%, transparent 98%);
+}
+
+.bouquet-note {
+  margin-top: -2.2rem;
+  background: #fff8f5;
+  padding: 0.45rem 1.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 184, 196, 0.5);
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  color: var(--text-deep);
+  box-shadow: 0 6px 18px rgba(160, 69, 95, 0.14);
+  transform: rotate(-4deg);
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heart-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 160px;
+  margin: 0.6rem 0;
+  color: var(--pink-accent);
+}
+
+.heart-divider .line {
+  flex: 1;
+  height: 1px;
+  background: rgba(201, 91, 120, 0.35);
+}
+
+.heading-swoosh {
+  width: clamp(180px, 24vw, 260px);
+  height: auto;
+  margin-top: -0.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.home-blessing {
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--text-rose);
+  margin-bottom: clamp(1rem, 2.5vh, 1.6rem);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.85rem;
+  border-radius: 999px;
+  background: #f4b6c6;
+  color: var(--text-deep);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-style: italic;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(160, 69, 95, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: #eea4b8;
+  box-shadow: 0 10px 24px rgba(160, 69, 95, 0.22);
+}
+
+.corner-hearts-top {
+  position: absolute;
+  top: clamp(5rem, 12vh, 7rem);
+  right: clamp(1.2rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 1.25rem;
+  color: var(--pink-accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.corner-bow-bottom {
+  position: absolute;
+  bottom: clamp(1rem, 3vh, 1.8rem);
+  right: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.6rem;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 2: WISHES
+   ========================================================================== */
+.wishes-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+}
+
+.wish-card {
+  background: var(--cream-soft);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  padding: clamp(1rem, 2.4vh, 1.65rem) clamp(1rem, 2.2vw, 1.6rem);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(160, 69, 95, 0.18);
+}
+
+.wish-icon {
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.wish-text {
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--text-deep);
+}
+
+/* ==========================================================================
+   PAGE 3: MEMORIES (Polaroid Gallery)
+   ========================================================================== */
+.memories-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.65rem, 1.8vw, 1.35rem);
+  align-items: center;
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: clamp(0.4rem, 1vw, 0.65rem) clamp(0.4rem, 1vw, 0.65rem) clamp(0.7rem, 1.6vh, 1.1rem);
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 14px 30px rgba(160, 69, 95, 0.22);
+  z-index: 3;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 5 / 3.6;
+  max-height: clamp(82px, 17vh, 165px);
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 0.45rem;
+  font-size: clamp(0.78rem, 1.2vw, 0.98rem);
+  font-style: italic;
+  color: var(--text-rose);
+}
+
+/* ==========================================================================
+   PAGE 4: LETTER
+   ========================================================================== */
+.letter-layout {
+  width: min(100%, 960px);
+  display: grid;
+  grid-template-columns: 0.9fr 1.25fr;
+  align-items: center;
+  gap: clamp(1rem, 3.5vw, 2.8rem);
+}
+
+.envelope-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.envelope-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.envelope-flowers {
+  font-size: 1.2rem;
+  letter-spacing: 0.3rem;
+}
+
+.envelope {
+  position: relative;
+  width: clamp(190px, 24vw, 250px);
+  height: clamp(130px, 16vw, 170px);
+  background: #f6c3d0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.envelope-btn:hover .envelope {
+  transform: translateY(-4px);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: #f9d5df;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.envelope-btn.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, #f2b1c2 100%);
+  z-index: 2;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e87a98, #b84a68);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 10px rgba(110, 38, 59, 0.35);
+  z-index: 4;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.envelope-btn.opened .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.envelope-hint {
+  font-family: var(--font-caps);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--pink-accent);
+}
+
+.letter-paper {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: clamp(1.1rem, 3vh, 2rem) clamp(1.2rem, 3vw, 2.2rem);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  max-height: 74dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.letter-title {
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.letter-body {
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--text-deep);
+}
+
+.letter-line {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  margin-bottom: 0.35rem;
+}
+
+.letter-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.letter-placeholder {
+  font-style: italic;
+  color: var(--text-rose);
+  opacity: 0.8;
+  text-align: center;
+}
+
+.letter-signature {
+  margin-top: 0.65rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  color: var(--pink-accent);
+  text-align: right;
+  min-height: 1.5em;
+}
+
+/* ==========================================================================
+   PAGE 5: SURPRISE (Dark Rose Theme)
+   ========================================================================== */
+.page-surprise {
+  background: radial-gradient(circle at top center, var(--dark-rose-start) 0%, var(--dark-rose-end) 100%);
+  color: #fde4ea;
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.surprise-layout {
+  position: relative;
+  z-index: 5;
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 3rem);
+}
+
+.cake-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.surprise-title {
+  color: #ffd6e0;
+  text-shadow: 0 4px 18px rgba(255, 165, 190, 0.35);
+}
+
+/* CSS Birthday Cake */
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.candles {
+  display: flex;
+  gap: 18px;
+  margin-bottom: -4px;
+  z-index: 3;
+}
+
+.candle {
+  position: relative;
+  width: 10px;
+  height: 36px;
+  background: repeating-linear-gradient(45deg, #fff4ee, #fff4ee 5px, #f497b0 5px, #f497b0 10px);
+  border-radius: 4px 4px 0 0;
+}
+
+.flame {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 70%, #fff7b2, #ff9f43 65%, #ff5e57 100%);
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  box-shadow: 0 0 14px rgba(255, 190, 90, 0.85);
+  animation: flicker 0.9s ease-in-out infinite alternate;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.candles.blown-out .flame {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+  animation: none;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1) rotate(-2deg); }
+  to { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+}
+
+.cake-top-icing {
+  width: 148px;
+  height: 16px;
+  background: #fff4ee;
+  border-radius: 12px 12px 4px 4px;
+  z-index: 2;
+}
+
+.cake-layer-top {
+  width: 144px;
+  height: 44px;
+  background: #f59bb4;
+  border-radius: 0 0 8px 8px;
+}
+
+.cake-layer-bottom {
+  width: 188px;
+  height: 54px;
+  background: #e27896;
+  border-radius: 10px;
+  margin-top: -4px;
+  box-shadow: inset 0 -6px 0 rgba(110, 38, 59, 0.2);
+}
+
+.cake-plate {
+  width: 220px;
+  height: 12px;
+  background: #fff4ee;
+  border-radius: 999px;
+  margin-top: 2px;
+  opacity: 0.9;
+}
+
+.surprise-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.surprise-lead {
+  font-size: clamp(1.1rem, 1.9vw, 1.4rem);
+  line-height: 1.5;
+  color: #fde4ea;
+}
+
+.btn-glow {
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f48fb1, #d85a7f);
+  color: #ffffff;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 600;
+  box-shadow: 0 0 24px rgba(244, 143, 177, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 34px rgba(244, 143, 177, 0.85);
+}
+
+.final-message {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  color: #ffd6e0;
+  background: rgba(255, 244, 238, 0.1);
+  border: 1px solid rgba(255, 214, 224, 0.28);
+  padding: 0.9rem 1.2rem;
+  border-radius: 16px;
+}
+
+/* ==========================================================================
+   Lightbox Modal
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 10, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 2;
+  background: #ffffff;
+  padding: 0.85rem 0.85rem 1.2rem;
+  border-radius: 12px;
+  max-width: min(90vw, 520px);
+  max-height: 85dvh;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 65dvh;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+.lightbox-caption {
+  margin-top: 0.65rem;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-deep);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pink-pill);
+  color: #ffffff;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Music Toggle Button
+   ========================================================================== */
+.music-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--text-deep);
+  font-size: 1.1rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(160, 69, 95, 0.12);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.music-toggle:hover {
+  transform: scale(1.08);
+}
+
+.music-toggle.playing {
+  background: var(--pink-pill);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Responsive Adjustments (Tablet, Mobile & Landscape Phones)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .nav-logo {
+    display: none;
+  }
+
+  .navbar {
+    justify-content: center;
+    padding: 0.35rem 0.65rem;
+  }
+
+  .nav-rose {
+    display: none;
+  }
+
+  .home-layout,
+  .letter-layout,
+  .surprise-layout {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.9rem;
+  }
+
+  .home-content,
+  .surprise-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .bouquet-svg {
+    width: clamp(120px, 32vw, 170px);
+  }
+
+  .wishes-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .memories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .polaroid img {
+    max-height: clamp(68px, 13vh, 110px);
+  }
+
+  .corner-hearts {
+    display: none;
+  }
+}
+
+/* Small mobile screens (360px - 480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.3rem 0.5rem;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    font-size: 0.78rem;
+    padding: 0.28rem 0.48rem;
+  }
+
+  .music-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+  }
+
+  .bouquet-img {
+    width: clamp(140px, 42vw, 200px);
+    max-height: 28dvh;
+  }
+
+  .btn-primary,
+  .btn-glow {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 520px) {
+  .page {
+    padding-top: 3.6rem;
+    padding-bottom: 0.6rem;
+  }
+
+  .home-layout,
+  .letter-layout,
+  .surprise-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .bouquet-svg {
+    width: 115px;
+  }
+
+  .memories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .polaroid img {
+    max-height: 75px;
+  }
+
+  .cake {
+    transform: scale(0.8);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Support
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .floating-particle,
+  .flame {
+    animation: none !important;
+  }
+
+  .page,
+  .envelope-flap,
+  .letter-line,
+  .polaroid,
+  .wish-card {
+    transition: none !important;
+  }
+}
