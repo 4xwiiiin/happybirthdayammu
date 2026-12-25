@@ -25,7 +25,7 @@ const CONFIG = {
   ],
 
   memories: [
-    { image: "images/memory-1.svg", caption: "Golden hour & endless laughs" },
+    { image: "images/memory-1.jpg", caption: "Golden hour & endless laughs" },
     { image: "images/memory-2.svg", caption: "Our favorite little café" },
     { image: "images/memory-3.svg", caption: "Chasing sunsets together" },
     { image: "images/memory-4.svg", caption: "Silly moments I'll always treasure" },
