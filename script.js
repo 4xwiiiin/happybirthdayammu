@@ -30,7 +30,7 @@ const CONFIG = {
     { image: "images/memory-3.jpg", caption: "Chasing sunsets together" },
     { image: "images/memory-4.jpg", caption: "Silly moments I'll always treasure" },
     { image: "images/memory-5.jpg", caption: "A day full of sunshine" },
-    { image: "images/memory-6.svg", caption: "Here's to many more ♡" }
+    { image: "images/memory-6.jpg", caption: "Here's to many more ♡" }
   ],
 
   letterText:
