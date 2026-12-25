@@ -400,10 +400,15 @@ button:focus-visible,
   box-shadow: 0 14px 30px rgba(160, 69, 95, 0.18);
 }
 
-.wish-icon {
-  font-size: 1.35rem;
-  margin-bottom: 0.35rem;
-  display: block;
+.wish-num {
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--pink-accent);
+  margin-bottom: 0.55rem;
+  display: inline-block;
+  border-bottom: 1px solid rgba(201, 91, 120, 0.3);
+  padding-bottom: 0.2rem;
 }
 
 .wish-text {

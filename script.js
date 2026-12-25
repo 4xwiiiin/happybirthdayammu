@@ -7,19 +7,19 @@ const CONFIG = {
 
   wishes: [
     {
-      icon: "🌸",
+      num: "01",
       text: "May this year bring you gentle mornings, bright afternoons, and dreams that softly come true."
     },
     {
-      icon: "✨",
+      num: "02",
       text: "You deserve every bit of joy, laughter, and warmth that you so effortlessly give to others."
     },
     {
-      icon: "🌷",
+      num: "03",
       text: "Here's to another year of unforgettable memories, quiet peace, and reasons to smile."
     },
     {
-      icon: "💖",
+      num: "04",
       text: "Never forget how deeply you are appreciated, celebrated, and loved—today and always."
     }
   ],
@@ -41,7 +41,7 @@ const CONFIG = {
     "Happy Birthday once again! With lots of love,",
 
   finalSurpriseMessage:
-    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! 🎉♡"
+    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡"
 };
 
 /* ==========================================================================
@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .map(
           (wish) => `
           <article class="wish-card">
-            <span class="wish-icon" aria-hidden="true">${wish.icon}</span>
+            <span class="wish-num" aria-hidden="true">${wish.num}</span>
             <p class="wish-text">${wish.text}</p>
           </article>
         `
