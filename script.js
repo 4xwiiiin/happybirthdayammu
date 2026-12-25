@@ -251,10 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (playerTotal) playerTotal.textContent = track.duration;
       updateProgressUI();
 
-      playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
-        el.classList.toggle("playing", i === activeTrackIdx);
-      });
-
       if (autoPlay) setPlayingState(true);
     }
 
@@ -272,32 +268,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    if (playlistList && CONFIG.playlist) {
-      playlistList.innerHTML = CONFIG.playlist
-        .map(
-          (track, idx) => `
-          <li class="playlist-track ${idx === 0 ? "playing" : ""}" data-index="${idx}">
-            <span class="track-num">${String(idx + 1).padStart(2, "0")}</span>
-            <div class="track-info">
-              <span class="track-title">${track.title}</span>
-              <span class="track-artist">${track.artist}</span>
-            </div>
-            <span class="track-duration">${track.duration}</span>
-          </li>
-        `
-        )
-        .join("");
-
-      playlistList.querySelectorAll(".playlist-track").forEach((item) => {
-        item.addEventListener("click", () => {
-          selectTrack(Number(item.dataset.index), true);
-        });
-      });
-
-      playPauseBtn?.addEventListener("click", () => setPlayingState(!isPlaying));
-      prevBtn?.addEventListener("click", () => selectTrack(activeTrackIdx - 1, true));
-      nextBtn?.addEventListener("click", () => selectTrack(activeTrackIdx + 1, true));
-    }
+    playPauseBtn?.addEventListener("click", () => setPlayingState(!isPlaying));
+    prevBtn?.addEventListener("click", () => selectTrack(activeTrackIdx - 1, true));
+    nextBtn?.addEventListener("click", () => selectTrack(activeTrackIdx + 1, true));
   }
 
   // Lightbox
