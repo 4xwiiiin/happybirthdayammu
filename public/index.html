@@ -202,7 +202,19 @@
               <p id="player-track-artist" class="ivory-artist">JVKE</p>
             </div>
             <button type="button" id="ivory-heart-btn" class="ivory-heart-btn liked" aria-label="Favorite track">♥</button>
-            <button type="button" id="ivory-more-btn" class="ivory-more" aria-label="Restart current track" title="Restart track">⋮</button>
+            <button type="button" id="ivory-more-btn" class="ivory-more" aria-label="Song details" aria-expanded="false" aria-controls="song-info-popup" title="Song details">⋮</button>
+            <div id="song-info-popup" class="song-info-popup" role="dialog" aria-label="Song details" hidden>
+              <div class="song-info-head">
+                <span id="info-title" class="song-info-title">Song Details</span>
+                <button type="button" id="song-info-close" class="song-info-close" aria-label="Close song details">×</button>
+              </div>
+              <dl class="song-info-list">
+                <div><dt>Composer</dt><dd id="info-composer">—</dd></div>
+                <div><dt>Singers</dt><dd id="info-singers">—</dd></div>
+                <div><dt>Released</dt><dd id="info-release">—</dd></div>
+                <div><dt>Duration</dt><dd id="info-duration">—</dd></div>
+              </dl>
+            </div>
           </div>
 
           <!-- Middle: Recessed Album Art Window -->
@@ -270,6 +282,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

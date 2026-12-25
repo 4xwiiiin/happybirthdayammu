@@ -44,21 +44,21 @@ const CONFIG = {
     "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
 
   playlist: [
-    { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", duration: "4:15", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
-    { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
-    { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", duration: "3:45", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
-    { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", duration: "3:00", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
-    { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", duration: "4:20", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
-    { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "3:55", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
-    { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
-    { title: "Thoominnal", artist: "Haricharan", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" },
-    { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
-    { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:10", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
-    { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "4:45", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
-    { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" },
-    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:15", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
-    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" },
-    { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" }
+    { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", composer: "A. R. Rahman", singers: "Vijay Prakash, Shweta Mohan", releaseDate: "May 13, 2013", duration: "4:15", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
+    { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", composer: "Anirudh Ravichander", singers: "Instrumental (Anirudh Ravichander)", releaseDate: "Sep 5, 2016", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
+    { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", composer: "Anirudh Ravichander", singers: "Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh", releaseDate: "Aug 18, 2016", duration: "4:06", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
+    { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", composer: "Ankit Menon", singers: "Nihal Sadiq, Ankit Menon", releaseDate: "Nov 27, 2026", duration: "2:51", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
+    { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", composer: "A. R. Rahman", singers: "Benny Dayal, Arcith, Darshana", releaseDate: "Oct 2007", duration: "5:24", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
+    { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", composer: "Dhibu Ninan Thomas", singers: "Kapil Kapilan", releaseDate: "Sep 30, 2021", duration: "4:32", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
+    { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", composer: "G. V. Prakash Kumar", singers: "Nakul Abhyankar, Ramya Bhat Abhyankar", releaseDate: "Oct 30, 2024", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
+    { title: "Thoominnal", artist: "Haricharan", composer: "Rahul Raj", singers: "Haricharan", releaseDate: "May 13, 2016", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" },
+    { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", composer: "G. V. Prakash Kumar", singers: "Haricharan, Shweta Mohan", releaseDate: "Oct 4, 2024", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
+    { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", composer: "Harris Jayaraj", singers: "Hariharan, Bombay Jayashri", releaseDate: "Sep 1, 2012", duration: "4:53", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
+    { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", composer: "A. R. Rahman", singers: "Hariharan, Sadhana Sargam", releaseDate: "Jan 14, 1997", duration: "6:00", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
+    { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", composer: "Jakes Bejoy", singers: "Keshav Vinod, Jakes Bejoy", releaseDate: "Aug 2, 2019", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" },
+    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", composer: "Sai Abhyankkar", singers: "Sai Abhyankkar, Harini", releaseDate: "Nov 4, 2026", duration: "3:01", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
+    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", composer: "Sooraj S. Kurup", singers: "Sooraj S. Kurup, Harinarayanan BK", releaseDate: "Jun 9, 2019", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" },
+    { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", composer: "Vishal Chandrashekhar", singers: "K. S. Harisankar, Sinduri Vishal", releaseDate: "Jul 18, 2022", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
@@ -260,6 +260,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (playerTotal && Number.isFinite(audio.duration)) {
         playerTotal.textContent = formatTime(audio.duration);
       }
+      if (!document.getElementById("song-info-popup")?.hidden) renderSongInfo();
       updateProgressUI();
     });
 
@@ -299,10 +300,46 @@ document.addEventListener("DOMContentLoaded", () => {
       shuffleBtn.setAttribute("aria-pressed", String(isShuffle));
     });
 
-    moreBtn?.addEventListener("click", () => {
-      audio.currentTime = 0;
-      updateProgressUI();
-      if (!isPlaying) setPlayingState(true);
+    moreBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const popup = document.getElementById("song-info-popup");
+      if (!popup) return;
+      const shouldOpen = popup.hidden;
+      if (shouldOpen) renderSongInfo();
+      popup.hidden = !shouldOpen;
+      moreBtn.setAttribute("aria-expanded", String(shouldOpen));
+    });
+
+    function renderSongInfo() {
+      const track = CONFIG.playlist?.[activeTrackIdx];
+      if (!track) return;
+      const infoTitle = document.getElementById("info-title");
+      const infoComposer = document.getElementById("info-composer");
+      const infoSingers = document.getElementById("info-singers");
+      const infoRelease = document.getElementById("info-release");
+      const infoDuration = document.getElementById("info-duration");
+      if (infoTitle) infoTitle.textContent = track.title;
+      if (infoComposer) infoComposer.textContent = track.composer || "—";
+      if (infoSingers) infoSingers.textContent = track.singers || track.artist || "—";
+      if (infoRelease) infoRelease.textContent = track.releaseDate || "—";
+      if (infoDuration) {
+        infoDuration.textContent = Number.isFinite(audio.duration) ? formatTime(audio.duration) : (track.duration || "—");
+      }
+    }
+
+    function closeSongInfo() {
+      const popup = document.getElementById("song-info-popup");
+      if (popup && !popup.hidden) {
+        popup.hidden = true;
+        moreBtn?.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    document.getElementById("song-info-close")?.addEventListener("click", closeSongInfo);
+    document.getElementById("song-info-popup")?.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closeSongInfo);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSongInfo();
     });
 
     progressTrack?.addEventListener("click", (e) => {
@@ -339,6 +376,8 @@ document.addEventListener("DOMContentLoaded", () => {
       playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
         el.classList.toggle("playing", i === activeTrackIdx);
       });
+
+      if (!document.getElementById("song-info-popup")?.hidden) renderSongInfo();
 
       if (autoPlay) setPlayingState(true);
     }
