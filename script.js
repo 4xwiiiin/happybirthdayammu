@@ -44,10 +44,21 @@ const CONFIG = {
     "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
 
   playlist: [
-    { title: "Golden Hour", artist: "JVKE", duration: "3:29", src: "" },
-    { title: "Lover", artist: "Taylor Swift", duration: "3:41", src: "" },
-    { title: "Perfect", artist: "Ed Sheeran", duration: "4:23", src: "" },
-    { title: "Until I Found You", artist: "Stephen Sanchez", duration: "2:57", src: "" }
+    { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", duration: "4:15", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
+    { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
+    { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", duration: "3:45", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
+    { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", duration: "3:00", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
+    { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", duration: "4:20", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
+    { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "3:55", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
+    { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
+    { title: "Thoominnal", artist: "Haricharan", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" },
+    { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
+    { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:10", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
+    { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "4:45", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
+    { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" },
+    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:15", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
+    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" },
+    { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
@@ -221,33 +232,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeTrackIdx = 0;
     let isPlaying = false;
-    let elapsedSeconds = 0;
-    let progressTimer = null;
-
-    function parseDuration(str) {
-      const [m, s] = str.split(":").map(Number);
-      return (m || 0) * 60 + (s || 0);
-    }
+    let isRepeat = false;
+    let isShuffle = false;
+    const shuffleBtn = document.getElementById("shuffle-btn");
+    const repeatBtn = document.getElementById("repeat-btn");
+    const moreBtn = document.getElementById("ivory-more-btn");
+    const audio = new Audio();
+    const progressTrack = document.querySelector(".ivory-progress-track");
 
     function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
     function updateProgressUI() {
-      const track = CONFIG.playlist[activeTrackIdx];
-      const total = parseDuration(track?.duration || "3:30");
-      const pct = Math.min(100, (elapsedSeconds / total) * 100);
+      const total = audio.duration || 0;
+      const current = audio.currentTime || 0;
+      const pct = total > 0 ? Math.min(100, (current / total) * 100) : 0;
       if (progressFill) progressFill.style.width = `${pct}%`;
-      if (currentTimeEl) currentTimeEl.textContent = formatTime(elapsedSeconds);
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(current);
     }
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (playerTotal && Number.isFinite(audio.duration)) {
+        playerTotal.textContent = formatTime(audio.duration);
+      }
+      updateProgressUI();
+    });
+
+    audio.addEventListener("timeupdate", updateProgressUI);
+    audio.addEventListener("ended", () => {
+      if (isRepeat) {
+        audio.currentTime = 0;
+        setPlayingState(true);
+      } else if (isShuffle && CONFIG.playlist.length > 1) {
+        let randIdx = activeTrackIdx;
+        while (randIdx === activeTrackIdx) {
+          randIdx = Math.floor(Math.random() * CONFIG.playlist.length);
+        }
+        selectTrack(randIdx, true);
+      } else {
+        selectTrack(activeTrackIdx + 1, true);
+      }
+    });
+
+    repeatBtn?.addEventListener("click", () => {
+      isRepeat = !isRepeat;
+      repeatBtn.classList.toggle("active", isRepeat);
+      repeatBtn.setAttribute("aria-pressed", String(isRepeat));
+    });
+
+    shuffleBtn?.addEventListener("click", () => {
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle("active", isShuffle);
+      shuffleBtn.setAttribute("aria-pressed", String(isShuffle));
+    });
+
+    moreBtn?.addEventListener("click", () => {
+      audio.currentTime = 0;
+      updateProgressUI();
+      if (!isPlaying) setPlayingState(true);
+    });
+
+    progressTrack?.addEventListener("click", (e) => {
+      if (!audio.duration) return;
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+      updateProgressUI();
+    });
 
     function selectTrack(idx, autoPlay = true) {
       if (!CONFIG.playlist || !CONFIG.playlist.length) return;
       activeTrackIdx = (idx + CONFIG.playlist.length) % CONFIG.playlist.length;
       const track = CONFIG.playlist[activeTrackIdx];
-      elapsedSeconds = 0;
 
       if (amAlbumArt && CONFIG.memories?.[activeTrackIdx % CONFIG.memories.length]) {
         const imgSrc = CONFIG.memories[activeTrackIdx % CONFIG.memories.length].image;
@@ -256,8 +316,16 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       if (playerTitle) playerTitle.textContent = track.title;
       if (playerArtist) playerArtist.textContent = track.artist;
-      if (playerTotal) playerTotal.textContent = track.duration;
-      updateProgressUI();
+      if (playerTotal) playerTotal.textContent = track.duration || "0:00";
+      if (progressFill) progressFill.style.width = "0%";
+      if (currentTimeEl) currentTimeEl.textContent = "0:00";
+
+      if (track.src) {
+        audio.src = track.src;
+        audio.load();
+      } else {
+        audio.removeAttribute("src");
+      }
 
       playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
         el.classList.toggle("playing", i === activeTrackIdx);
@@ -269,14 +337,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function setPlayingState(playing) {
       isPlaying = playing;
       if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
-
-      clearInterval(progressTimer);
-      if (playing) {
-        progressTimer = setInterval(() => {
-          const total = parseDuration(CONFIG.playlist[activeTrackIdx]?.duration || "3:30");
-          elapsedSeconds = (elapsedSeconds + 1) % (total + 1);
-          updateProgressUI();
-        }, 1000);
+      if (playing && audio.src) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
       }
     }
 
@@ -301,6 +365,8 @@ document.addEventListener("DOMContentLoaded", () => {
           selectTrack(Number(item.dataset.index), true);
         });
       });
+
+      selectTrack(0, false);
     }
 
     playPauseBtn?.addEventListener("click", () => setPlayingState(!isPlaying));
