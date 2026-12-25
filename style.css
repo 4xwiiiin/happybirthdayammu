@@ -960,6 +960,11 @@ button:focus-visible,
   transition: transform 0.25s ease;
 }
 
+.retro-deck.is-playing .vu-meter {
+  background: #fff9e6;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.12), 0 0 14px rgba(245, 199, 126, 0.55);
+}
+
 .retro-deck.is-playing .vu-needle {
   animation: vuSway 0.55s ease-in-out infinite alternate;
 }
