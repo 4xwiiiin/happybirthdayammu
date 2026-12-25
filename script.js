@@ -41,14 +41,21 @@ const CONFIG = {
     "Happy Birthday once again! With lots of love,",
 
   finalSurpriseMessage:
-    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡"
+    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
+
+  playlist: [
+    { title: "Golden Hour", artist: "JVKE", duration: "3:29", src: "" },
+    { title: "Lover", artist: "Taylor Swift", duration: "3:41", src: "" },
+    { title: "Perfect", artist: "Ed Sheeran", duration: "4:23", src: "" },
+    { title: "Until I Found You", artist: "Stephen Sanchez", duration: "2:57", src: "" }
+  ]
 };
 
 /* ==========================================================================
    App Initialization
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise"];
+  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise", "playlist"];
   let currentIndex = 0;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -183,6 +190,33 @@ document.addEventListener("DOMContentLoaded", () => {
       memoriesGrid.querySelectorAll(".polaroid").forEach((card) => {
         card.addEventListener("click", () => {
           openLightbox(card.dataset.img, card.dataset.caption);
+        });
+      });
+    }
+
+    // Playlist
+    const playlistList = document.getElementById("playlist-list");
+    if (playlistList && CONFIG.playlist) {
+      playlistList.innerHTML = CONFIG.playlist
+        .map(
+          (track, idx) => `
+          <li class="playlist-track" data-index="${idx}">
+            <span class="track-num">${String(idx + 1).padStart(2, "0")}</span>
+            <div class="track-info">
+              <span class="track-title">${track.title}</span>
+              <span class="track-artist">${track.artist}</span>
+            </div>
+            <span class="track-duration">${track.duration}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      playlistList.querySelectorAll(".playlist-track").forEach((item) => {
+        item.addEventListener("click", () => {
+          const isActive = item.classList.contains("playing");
+          playlistList.querySelectorAll(".playlist-track").forEach((el) => el.classList.remove("playing"));
+          if (!isActive) item.classList.add("playing");
         });
       });
     }

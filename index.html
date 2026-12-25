@@ -32,6 +32,7 @@
         <li><button type="button" class="nav-link" data-nav="memories" role="tab" aria-selected="false">Memories</button></li>
         <li><button type="button" class="nav-link" data-nav="letter" role="tab" aria-selected="false">Letter</button></li>
         <li><button type="button" class="nav-link" data-nav="surprise" role="tab" aria-selected="false">Surprise</button></li>
+        <li><button type="button" class="nav-link" data-nav="playlist" role="tab" aria-selected="false">Playlist</button></li>
       </ul>
     </nav>
   </header>
@@ -184,6 +185,22 @@
           </button>
 
           <p id="final-message" class="final-message" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: PLAYLIST -->
+    <section id="page-playlist" class="page" data-page="playlist" aria-labelledby="playlist-heading">
+      <div class="page-inner">
+        <header class="section-header">
+          <p class="small-caps-label">CURATED FOR YOU</p>
+          <h2 id="playlist-heading" class="script-subtitle">Birthday Playlist</h2>
+        </header>
+
+        <div class="playlist-card">
+          <ul id="playlist-list" class="playlist-list">
+            <!-- Populated dynamically from CONFIG.playlist -->
+          </ul>
         </div>
       </div>
     </section>

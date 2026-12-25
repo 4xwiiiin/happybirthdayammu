@@ -772,6 +772,75 @@ button:focus-visible,
 }
 
 /* ==========================================================================
+   PAGE 6: PLAYLIST
+   ========================================================================== */
+.playlist-card {
+  width: min(100%, 640px);
+  background: var(--cream-soft);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 22px;
+  padding: clamp(0.75rem, 2vh, 1.4rem) clamp(1rem, 2.5vw, 1.8rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.playlist-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.playlist-track {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.playlist-track:hover {
+  background: rgba(242, 181, 196, 0.22);
+}
+
+.playlist-track.playing {
+  background: rgba(242, 181, 196, 0.36);
+}
+
+.track-num {
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--pink-accent);
+  min-width: 1.8rem;
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.track-title {
+  font-size: clamp(0.98rem, 1.5vw, 1.15rem);
+  font-weight: 600;
+  color: var(--text-deep);
+}
+
+.track-artist {
+  font-size: clamp(0.82rem, 1.2vw, 0.92rem);
+  color: var(--text-rose);
+}
+
+.track-duration {
+  font-size: 0.85rem;
+  color: var(--text-rose);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
    Lightbox Modal
    ========================================================================== */
 .lightbox {
