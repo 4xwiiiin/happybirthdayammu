@@ -255,28 +255,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Music Toggle
-  const musicBtn = document.getElementById("music-toggle");
-  const bgMusic = document.getElementById("bg-music");
-
-  musicBtn?.addEventListener("click", async () => {
-    if (!bgMusic) return;
-    if (bgMusic.paused) {
-      try {
-        await bgMusic.play();
-        musicBtn.classList.add("playing");
-        musicBtn.setAttribute("aria-pressed", "true");
-      } catch {
-        // Audio file may not exist yet; fail gracefully
-        musicBtn.title = "Add audio/birthday-song.mp3 to enable music";
-      }
-    } else {
-      bgMusic.pause();
-      musicBtn.classList.remove("playing");
-      musicBtn.setAttribute("aria-pressed", "false");
-    }
-  });
-
   // Floating Petals & Hearts Background
   function initFloatingBackground() {
     const container = document.getElementById("floating-bg");
