@@ -50,7 +50,10 @@ const CONFIG = {
     { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "4:32", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
     { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:53", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
     { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "6:00", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
-    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:01", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" }
+    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:01", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
+    { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
+    { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
+    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
