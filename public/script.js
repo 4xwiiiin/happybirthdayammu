@@ -53,7 +53,10 @@ const CONFIG = {
     { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:01", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
     { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
     { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
-    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" }
+    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" },
+    { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
+    { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" },
+    { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
