@@ -50,14 +50,10 @@ const CONFIG = {
     { title: "Until I Found You", artist: "Stephen Sanchez", duration: "2:57", src: "" }
   ],
 
-  gallery: [
-    { image: "images/memory-1.svg", caption: "Sweetest Smile" },
-    { image: "images/memory-2.svg", caption: "Warmest Heart" },
-    { image: "images/memory-3.svg", caption: "Golden Moments" },
-    { image: "images/memory-4.svg", caption: "Pure Joy" },
-    { image: "images/memory-5.svg", caption: "Brightest Days" },
-    { image: "images/memory-6.svg", caption: "Forever Cherished" }
-  ]
+  gallery: Array.from({ length: 54 }, (_, i) => ({
+    image: `images/memory-${(i % 6) + 1}.svg`,
+    caption: `Photo ${i + 1}`
+  }))
 };
 
 /* ==========================================================================

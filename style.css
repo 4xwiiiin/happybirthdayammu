@@ -1041,28 +1041,33 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   PAGE 7: GALLERY
+   PAGE 7: GALLERY (Mobile Phone Photo Grid for 50+ Photos)
    ========================================================================== */
 .gallery-grid {
   width: 100%;
+  max-height: 66dvh;
+  overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.7rem, 1.8vw, 1.3rem);
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 244, 238, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 91, 120, 0.4) transparent;
 }
 
 .gallery-frame {
-  border-radius: 16px;
+  border-radius: 6px;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: var(--shadow-card);
-  aspect-ratio: 4 / 3;
-  max-height: clamp(100px, 24vh, 210px);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  aspect-ratio: 1 / 1;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .gallery-frame:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 16px 34px rgba(160, 69, 95, 0.22);
+  transform: scale(1.03);
+  opacity: 0.92;
 }
 
 .gallery-frame img {
@@ -1179,10 +1184,14 @@ button:focus-visible,
     gap: 0.65rem;
   }
 
-  .memories-grid,
-  .gallery-grid {
+  .memories-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
   }
 
   .polaroid img {
