@@ -13,6 +13,17 @@
       "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a",
       "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a",
       "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(html|js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, must-revalidate"
+          }
+        ]
+      }
     ]
   }
 }

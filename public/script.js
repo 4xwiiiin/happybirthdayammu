@@ -44,13 +44,13 @@ const CONFIG = {
     "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
 
   playlist: [
-    { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", duration: "3:45", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
-    { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", duration: "3:00", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
-    { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", duration: "4:20", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
-    { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "3:55", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
-    { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:10", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
-    { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "4:45", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
-    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:15", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" }
+    { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", duration: "4:06", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
+    { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", duration: "2:51", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
+    { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", duration: "5:24", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
+    { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "4:32", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
+    { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:53", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
+    { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "6:00", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
+    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:01", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
@@ -230,6 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const repeatBtn = document.getElementById("repeat-btn");
     const moreBtn = document.getElementById("ivory-more-btn");
     const audio = new Audio();
+    audio.preload = "auto";
     const progressTrack = document.querySelector(".ivory-progress-track");
 
     function formatTime(sec) {
@@ -250,6 +251,17 @@ document.addEventListener("DOMContentLoaded", () => {
     audio.addEventListener("loadedmetadata", () => {
       if (playerTotal && Number.isFinite(audio.duration)) {
         playerTotal.textContent = formatTime(audio.duration);
+      }
+      updateProgressUI();
+    });
+
+    audio.addEventListener("waiting", () => {
+      if (isPlaying && currentTimeEl) currentTimeEl.textContent = "...";
+    });
+
+    audio.addEventListener("canplay", () => {
+      if (isPlaying && audio.paused) {
+        audio.play().catch(() => {});
       }
       updateProgressUI();
     });
@@ -313,8 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (currentTimeEl) currentTimeEl.textContent = "0:00";
 
       if (track.src) {
-        audio.src = track.src;
-        audio.load();
+        audio.pause();
+        audio.src = encodeURI(track.src);
       } else {
         audio.removeAttribute("src");
       }
@@ -330,7 +342,14 @@ document.addEventListener("DOMContentLoaded", () => {
       isPlaying = playing;
       if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
       if (playing && audio.src) {
-        audio.play().catch(() => {});
+        if (currentTimeEl && audio.readyState < 3) currentTimeEl.textContent = "...";
+        audio.play().catch((err) => {
+          if (err?.name !== "AbortError") {
+            isPlaying = false;
+            if (playPauseBtn) playPauseBtn.textContent = "▶";
+            updateProgressUI();
+          }
+        });
       } else {
         audio.pause();
       }
