@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Wishes ♡</title>
+
+  <!-- Google Fonts: Great Vibes (script), Cormorant Garamond (body), Cinzel (small-caps labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle floating petals & hearts background layer -->
+  <div id="floating-bg" class="floating-bg" aria-hidden="true"></div>
+
+  <!-- Frosted-glass pill navigation bar -->
+  <header class="nav-wrapper">
+    <nav class="navbar" aria-label="Birthday pages">
+      <button type="button" class="nav-logo" data-nav="home" aria-label="Go to Home">
+        Birthday Wishes <span aria-hidden="true">♡</span>
+      </button>
+
+      <ul class="nav-links" role="tablist">
+        <li><button type="button" class="nav-link active" data-nav="home" role="tab" aria-selected="true">Home</button></li>
+        <li><button type="button" class="nav-link" data-nav="wishes" role="tab" aria-selected="false">Wishes</button></li>
+        <li><button type="button" class="nav-link" data-nav="memories" role="tab" aria-selected="false">Memories</button></li>
+        <li><button type="button" class="nav-link" data-nav="letter" role="tab" aria-selected="false">Letter</button></li>
+        <li><button type="button" class="nav-link" data-nav="surprise" role="tab" aria-selected="false">Surprise</button></li>
+        <li><button type="button" class="nav-link" data-nav="playlist" role="tab" aria-selected="false">Playlist</button></li>
+        <li><button type="button" class="nav-link" data-nav="gallery" role="tab" aria-selected="false">Gallery</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main single-screen viewport container (no scrolling) -->
+  <main id="app" class="pages-container">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page active" data-page="home" aria-labelledby="home-heading">
+      <div class="home-layout">
+        <!-- Left: Rose bouquet visual with Happy Birthday card & ribbon bow -->
+        <div class="home-visual">
+          <div class="bouquet-card">
+            <img
+              src="images/home-bouquet.jpg"
+              alt="A romantic pastel pink rose bouquet with baby's breath and a satin ribbon bow"
+              class="bouquet-img"
+            />
+            <div class="bouquet-note">
+              <span>Happy Birthday ♡</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Caption, divider, script heading with swoosh, blessing, CTA -->
+        <div class="home-content">
+          <p class="small-caps-label">A LITTLE WEBSITE OF LOVE...</p>
+
+          <div class="heart-divider" aria-hidden="true">
+            <span class="line"></span>
+            <span class="heart">♡</span>
+            <span class="line"></span>
+          </div>
+
+          <h1 id="home-heading" class="script-title">Happy Birthday!</h1>
+
+          <!-- Hand-drawn underline swoosh ending in a heart -->
+          <svg class="heading-swoosh" viewBox="0 0 300 32" aria-hidden="true">
+            <path d="M16 18 Q 145 2, 268 18" fill="none" stroke="#b85b74" stroke-width="2" stroke-linecap="round" />
+            <path d="M276 14 C276 10, 282 10, 282 14 C282 10, 288 10, 288 14 C288 19, 282 23, 282 25 C282 23, 276 19, 276 14 Z" fill="none" stroke="#b85b74" stroke-width="1.6" />
+          </svg>
+
+          <p class="home-blessing">
+            May your life be filled with happiness,<br />
+            your heart with peace, and your days<br />
+            with all the good things you deserve ♡
+          </p>
+
+          <button type="button" class="btn-primary" id="home-cta">
+            Let's Celebrate <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top-right subtle decorative hearts -->
+      <div class="corner-hearts-top" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6 5c2.1 0 4 1.2 6 3.2C14 6.2 15.9 5 18 5c3.6 0 5.5 4.2 3.5 7.5C19 16.5 12 21 12 21z"/></svg>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6 5c2.1 0 4 1.2 6 3.2C14 6.2 15.9 5 18 5c3.6 0 5.5 4.2 3.5 7.5C19 16.5 12 21 12 21z"/></svg>
+      </div>
+    </section>
+
+    <!-- PAGE 2: WISHES -->
+    <section id="page-wishes" class="page" data-page="wishes" aria-labelledby="wishes-heading">
+      <div class="page-inner">
+        <header class="section-header">
+          <p class="small-caps-label">HEARTFELT THOUGHTS</p>
+          <h2 id="wishes-heading" class="script-subtitle">Warmest Wishes</h2>
+        </header>
+
+        <div id="wishes-grid" class="wishes-grid">
+          <!-- Populated dynamically from CONFIG.wishes -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: MEMORIES -->
+    <section id="page-memories" class="page" data-page="memories" aria-labelledby="memories-heading">
+      <div class="page-inner">
+        <header class="section-header">
+          <p class="small-caps-label">CAPTURED MOMENTS</p>
+          <h2 id="memories-heading" class="script-subtitle">Sweet Memories</h2>
+        </header>
+
+        <div id="memories-grid" class="memories-grid">
+          <!-- Populated dynamically from CONFIG.memories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LETTER -->
+    <section id="page-letter" class="page" data-page="letter" aria-labelledby="letter-heading">
+      <div class="letter-layout">
+        <!-- Left: Interactive closed envelope with pink wax heart seal -->
+        <div class="envelope-stage">
+          <button
+            type="button"
+            id="envelope-btn"
+            class="envelope-btn"
+            aria-label="Open birthday letter envelope"
+            aria-expanded="false"
+          >
+            <div class="envelope">
+              <div class="envelope-flap"></div>
+              <div class="envelope-pocket"></div>
+              <div class="wax-seal" aria-hidden="true">♡</div>
+            </div>
+            <span class="envelope-hint">Click the seal to open</span>
+          </button>
+        </div>
+
+        <!-- Right: Cream paper card -->
+        <article class="letter-paper" aria-live="polite">
+          <h2 id="letter-heading" class="script-subtitle letter-title">A Little Letter for You ♡</h2>
+          <div id="letter-body" class="letter-body">
+            <p class="letter-placeholder">Tap the envelope on the left to read your letter...</p>
+          </div>
+          <p id="letter-signature" class="letter-signature"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAGE 5: SURPRISE -->
+    <section id="page-surprise" class="page page-surprise" data-page="surprise" aria-labelledby="surprise-heading">
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+      <div class="surprise-layout">
+        <!-- Left: Birthday cake with candles + Surprisee! heading -->
+        <div class="cake-stage">
+          <h2 id="surprise-heading" class="script-title surprise-title">Surprisee! ♡</h2>
+
+          <div class="cake" role="img" aria-label="Birthday cake with lit candles">
+            <div class="candles" id="cake-candles">
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+              <div class="candle"><span class="flame"></span></div>
+            </div>
+            <div class="cake-top-icing"></div>
+            <div class="cake-layer cake-layer-top"></div>
+            <div class="cake-layer cake-layer-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <!-- Right: Sweet text, glowing button, and final revealed message -->
+        <div class="surprise-content">
+          <p class="surprise-lead">Because you deserve all the happiness in the world ♡</p>
+
+          <button type="button" id="surprise-btn" class="btn-glow">
+            You're amazing! ♡
+          </button>
+
+          <p id="final-message" class="final-message" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: PLAYLIST (Crimson Ribbed & Ivory Card Player + Queue) -->
+    <section id="page-playlist" class="page page-playlist" data-page="playlist" aria-labelledby="playlist-heading">
+      <div class="playlist-split">
+        <div class="ivory-card">
+          <!-- Top Row: Mini Thumb, Title/Artist, Heart & Menu -->
+          <div class="ivory-header">
+            <img id="ivory-mini-thumb" src="images/memory-1.svg" alt="" class="ivory-mini-thumb" />
+            <div class="ivory-meta">
+              <h2 id="playlist-heading" class="ivory-title">Golden Hour</h2>
+              <p id="player-track-artist" class="ivory-artist">JVKE</p>
+            </div>
+            <button type="button" id="ivory-heart-btn" class="ivory-heart-btn liked" aria-label="Favorite track">♥</button>
+            <button type="button" id="ivory-more-btn" class="ivory-more" aria-label="Restart current track" title="Restart track">⋮</button>
+          </div>
+
+          <!-- Middle: Recessed Album Art Window -->
+          <div class="ivory-art-window">
+            <img id="am-album-art" src="images/memory-1.svg" alt="Track artwork" class="ivory-art-img" />
+          </div>
+
+          <!-- Progress Row -->
+          <div class="ivory-progress-row">
+            <span id="player-current-time" class="ivory-time">0:00</span>
+            <div class="ivory-progress-track">
+              <div class="ivory-progress-fill" id="player-progress-fill">
+                <span class="ivory-progress-knob"></span>
+              </div>
+            </div>
+            <span id="player-total-time" class="ivory-time">3:29</span>
+          </div>
+
+          <!-- Transport Controls -->
+          <div class="ivory-controls">
+            <button type="button" id="shuffle-btn" class="ivory-ctrl-btn" aria-label="Shuffle" aria-pressed="false">⇄</button>
+            <button type="button" id="prev-track-btn" class="ivory-ctrl-btn" aria-label="Previous track">⏮</button>
+            <button type="button" id="play-pause-btn" class="ivory-play-btn" aria-label="Play or pause">▶</button>
+            <button type="button" id="next-track-btn" class="ivory-ctrl-btn" aria-label="Next track">⏭</button>
+            <button type="button" id="repeat-btn" class="ivory-ctrl-btn" aria-label="Repeat" aria-pressed="false">↻</button>
+          </div>
+        </div>
+
+        <!-- Right Side: Music List -->
+        <aside class="ivory-queue-panel" aria-label="Playlist tracks">
+          <h3 class="ivory-queue-heading">Up Next</h3>
+          <ul id="playlist-list" class="ivory-queue">
+            <!-- Populated dynamically from CONFIG.playlist -->
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PAGE 7: GALLERY -->
+    <section id="page-gallery" class="page" data-page="gallery" aria-labelledby="gallery-heading">
+      <div class="page-inner">
+        <header class="section-header">
+          <p class="small-caps-label">CURATED FRAMES</p>
+          <h2 id="gallery-heading" class="script-subtitle">Photo Gallery</h2>
+        </header>
+
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Populated dynamically from CONFIG.gallery -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Memories -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo">✕</button>
+      <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">‹</button>
+      <img id="lightbox-img" src="" alt="" />
+      <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">›</button>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
