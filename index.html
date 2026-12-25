@@ -189,49 +189,43 @@
       </div>
     </section>
 
-    <!-- PAGE 6: PLAYLIST (Apple Music × Romantic Rose Theme) -->
+    <!-- PAGE 6: PLAYLIST (Crimson Ribbed & Ivory Card Player) -->
     <section id="page-playlist" class="page page-playlist" data-page="playlist" aria-labelledby="playlist-heading">
-      <div class="am-studio">
-        <!-- Left: Large Elevated Album Art -->
-        <div class="am-art-stage">
-          <div class="am-art-wrap" id="am-art-wrap">
-            <img
-              id="am-album-art"
-              src="images/memory-1.svg"
-              alt="Album artwork"
-              class="am-album-art"
-            />
+      <div class="ivory-card">
+        <!-- Top Row: Mini Thumb, Title/Artist, Heart & Menu -->
+        <div class="ivory-header">
+          <img id="ivory-mini-thumb" src="images/memory-1.svg" alt="" class="ivory-mini-thumb" />
+          <div class="ivory-meta">
+            <h2 id="playlist-heading" class="ivory-title">Golden Hour</h2>
+            <p id="player-track-artist" class="ivory-artist">JVKE</p>
           </div>
+          <button type="button" id="ivory-heart-btn" class="ivory-heart-btn liked" aria-label="Favorite track">♥</button>
+          <span class="ivory-more" aria-hidden="true">⋮</span>
         </div>
 
-        <!-- Right: Frosted Glass Now Playing & Up Next -->
-        <div class="am-player">
-          <div class="am-now-playing">
-            <p class="am-kicker">APPLE MUSIC • AMMU'S MIX</p>
-            <h2 id="playlist-heading" class="am-title">Golden Hour</h2>
-            <p id="player-track-artist" class="am-artist">JVKE</p>
-          </div>
+        <!-- Middle: Recessed Album Art Window -->
+        <div class="ivory-art-window">
+          <img id="am-album-art" src="images/memory-1.svg" alt="Track artwork" class="ivory-art-img" />
+        </div>
 
-          <div class="am-progress-wrap">
-            <div class="am-progress-bar">
-              <div class="am-progress-fill" id="player-progress-fill"></div>
-            </div>
-            <div class="am-times">
-              <span id="player-current-time">0:00</span>
-              <span id="player-total-time">3:29</span>
+        <!-- Progress Row -->
+        <div class="ivory-progress-row">
+          <span id="player-current-time" class="ivory-time">0:00</span>
+          <div class="ivory-progress-track">
+            <div class="ivory-progress-fill" id="player-progress-fill">
+              <span class="ivory-progress-knob"></span>
             </div>
           </div>
+          <span id="player-total-time" class="ivory-time">3:29</span>
+        </div>
 
-          <div class="am-controls">
-            <button type="button" id="prev-track-btn" class="am-ctrl-btn" aria-label="Previous track">⏮</button>
-            <button type="button" id="play-pause-btn" class="am-play-btn" aria-label="Play or pause">▶</button>
-            <button type="button" id="next-track-btn" class="am-ctrl-btn" aria-label="Next track">⏭</button>
-          </div>
-
-          <div class="am-queue-header">Playing Next</div>
-          <ul id="playlist-list" class="am-queue">
-            <!-- Populated dynamically from CONFIG.playlist -->
-          </ul>
+        <!-- Transport Controls -->
+        <div class="ivory-controls">
+          <button type="button" class="ivory-ctrl-btn" aria-label="Shuffle">⇄</button>
+          <button type="button" id="prev-track-btn" class="ivory-ctrl-btn" aria-label="Previous track">⏮</button>
+          <button type="button" id="play-pause-btn" class="ivory-play-btn" aria-label="Play or pause">▶</button>
+          <button type="button" id="next-track-btn" class="ivory-ctrl-btn" aria-label="Next track">⏭</button>
+          <button type="button" class="ivory-ctrl-btn" aria-label="Repeat">↻</button>
         </div>
       </div>
     </section>

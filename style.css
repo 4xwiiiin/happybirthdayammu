@@ -772,216 +772,180 @@ button:focus-visible,
 }
 
 /* ==========================================================================
-   PAGE 6: PLAYLIST (Apple Music × Romantic Rose Theme)
+   PAGE 6: PLAYLIST (Crimson Ribbed & Ivory Card Player)
    ========================================================================== */
 .page-playlist {
-  background:
-    radial-gradient(circle at 20% 30%, rgba(250, 36, 60, 0.38) 0%, transparent 52%),
-    radial-gradient(circle at 80% 75%, rgba(217, 107, 136, 0.32) 0%, transparent 55%),
-    linear-gradient(145deg, #1b0a12 0%, #10050a 100%);
-  color: #ffffff;
+  background-color: #a30b15;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 2px,
+    rgba(255, 255, 255, 0.04) 2px,
+    rgba(255, 255, 255, 0.04) 5px
+  );
+  color: #2b211e;
 }
 
-.am-studio {
-  width: min(100%, 980px);
-  display: grid;
-  grid-template-columns: 0.95fr 1.1fr;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.am-art-stage {
+.ivory-card {
+  width: min(90vw, 410px);
+  background: #f9f3e3;
+  border-radius: 22px;
+  padding: clamp(1rem, 2.4vh, 1.45rem);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 0.95rem;
 }
 
-.am-art-wrap {
-  width: clamp(210px, 28vw, 330px);
-  aspect-ratio: 1;
-  border-radius: 18px;
+.ivory-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ivory-mini-thumb {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ivory-meta {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.ivory-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f1916;
+  white-space: nowrap;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-  transform: scale(0.95);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  text-overflow: ellipsis;
 }
 
-.am-art-wrap.is-playing {
-  transform: scale(1.02);
-  box-shadow: 0 28px 70px rgba(250, 36, 60, 0.35), 0 18px 40px rgba(0, 0, 0, 0.65);
+.ivory-artist {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  color: #6e635c;
 }
 
-.am-album-art {
+.ivory-heart-btn {
+  font-size: 1.25rem;
+  color: #c2b6aa;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.ivory-heart-btn.liked {
+  color: #a30b15;
+}
+
+.ivory-heart-btn:hover {
+  transform: scale(1.15);
+}
+
+.ivory-more {
+  font-size: 1.2rem;
+  color: #3a302b;
+  padding: 0 0.2rem;
+}
+
+.ivory-art-window {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 32dvh;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.22);
+  background: #e8dfd1;
+}
+
+.ivory-art-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.am-player {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 24px;
-  padding: clamp(1.1rem, 2.5vh, 1.8rem);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.am-kicker {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #fa586a;
-  margin-bottom: 0.2rem;
-}
-
-.am-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.15;
-}
-
-.am-artist {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  color: rgba(255, 255, 255, 0.68);
-}
-
-.am-progress-bar {
-  width: 100%;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.am-progress-fill {
-  width: 0%;
-  height: 100%;
-  background: #ffffff;
-  border-radius: 999px;
-  transition: width 0.4s linear;
-}
-
-.am-times {
-  display: flex;
-  justify-content: space-between;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.55);
-  margin-top: 0.35rem;
-}
-
-.am-controls {
+.ivory-progress-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1.75rem;
+  gap: 0.6rem;
 }
 
-.am-ctrl-btn {
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.85);
-  transition: transform 0.2s ease, color 0.2s ease;
+.ivory-time {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  color: #5c514a;
+  min-width: 2rem;
 }
 
-.am-ctrl-btn:hover {
-  color: #ffffff;
+.ivory-progress-track {
+  flex: 1;
+  height: 3px;
+  background: #dfd5c5;
+  border-radius: 999px;
+  position: relative;
+}
+
+.ivory-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #a30b15;
+  border-radius: 999px;
+  position: relative;
+  transition: width 0.3s linear;
+}
+
+.ivory-progress-knob {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #a30b15;
+}
+
+.ivory-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.15rem 0.5rem 0;
+}
+
+.ivory-ctrl-btn {
+  font-size: 1.15rem;
+  color: #2b211e;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ivory-ctrl-btn:hover {
+  opacity: 1;
   transform: scale(1.12);
 }
 
-.am-play-btn {
-  width: 48px;
-  height: 48px;
+.ivory-play-btn {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: #fa243c;
+  background: #a30b15;
   color: #ffffff;
-  font-size: 1.05rem;
+  font-size: 1rem;
   display: grid;
   place-items: center;
-  box-shadow: 0 8px 24px rgba(250, 36, 60, 0.45);
+  box-shadow: 0 6px 16px rgba(163, 11, 21, 0.35);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.am-play-btn:hover {
+.ivory-play-btn:hover {
   transform: scale(1.08);
-  background: #ff3b52;
-}
-
-.am-queue-header {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 0.6rem;
-}
-
-.am-queue {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.playlist-track {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.45rem 0.65rem;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.playlist-track:hover {
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.playlist-track.playing {
-  background: rgba(250, 36, 60, 0.22);
-}
-
-.track-num {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #fa586a;
-  min-width: 1.4rem;
-}
-
-.track-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-
-.track-title {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.track-artist {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.track-duration {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.5);
+  background: #b8101c;
 }
 
 /* ==========================================================================

@@ -194,10 +194,10 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Apple Music × Romantic Rose Player
-    const playlistList = document.getElementById("playlist-list");
-    const amArtWrap = document.getElementById("am-art-wrap");
+    // Crimson Ribbed & Ivory Card Player
     const amAlbumArt = document.getElementById("am-album-art");
+    const ivoryMiniThumb = document.getElementById("ivory-mini-thumb");
+    const ivoryHeartBtn = document.getElementById("ivory-heart-btn");
     const playPauseBtn = document.getElementById("play-pause-btn");
     const prevBtn = document.getElementById("prev-track-btn");
     const nextBtn = document.getElementById("next-track-btn");
@@ -206,6 +206,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const playerTotal = document.getElementById("player-total-time");
     const progressFill = document.getElementById("player-progress-fill");
     const currentTimeEl = document.getElementById("player-current-time");
+
+    ivoryHeartBtn?.addEventListener("click", () => {
+      ivoryHeartBtn.classList.toggle("liked");
+    });
 
     let activeTrackIdx = 0;
     let isPlaying = false;
@@ -238,7 +242,9 @@ document.addEventListener("DOMContentLoaded", () => {
       elapsedSeconds = 0;
 
       if (amAlbumArt && CONFIG.memories?.[activeTrackIdx % CONFIG.memories.length]) {
-        amAlbumArt.src = CONFIG.memories[activeTrackIdx % CONFIG.memories.length].image;
+        const imgSrc = CONFIG.memories[activeTrackIdx % CONFIG.memories.length].image;
+        amAlbumArt.src = imgSrc;
+        if (ivoryMiniThumb) ivoryMiniThumb.src = imgSrc;
       }
       if (playerTitle) playerTitle.textContent = track.title;
       if (playerArtist) playerArtist.textContent = track.artist;
@@ -254,7 +260,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setPlayingState(playing) {
       isPlaying = playing;
-      amArtWrap?.classList.toggle("is-playing", playing);
       if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
 
       clearInterval(progressTimer);
