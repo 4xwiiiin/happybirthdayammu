@@ -5,7 +5,14 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**",
-      "music/**"
+      "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a",
+      "music/Anirudh Ravichander - First Sight (Background Score).m4a",
+      "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a",
+      "music/Haricharan - Thoominnal.m4a",
+      "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a",
+      "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a",
+      "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a",
+      "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a"
     ]
   }
 }

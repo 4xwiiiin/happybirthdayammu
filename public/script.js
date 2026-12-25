@@ -44,21 +44,13 @@ const CONFIG = {
     "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
 
   playlist: [
-    { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", duration: "4:15", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
-    { title: "First Sight (Background Score)", artist: "Anirudh Ravichander", duration: "1:30", src: "music/Anirudh Ravichander - First Sight (Background Score).m4a" },
     { title: "Sirikkadhey", artist: "Anirudh Ravichander, Arjun Kanungo", duration: "3:45", src: "music/Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh Shivan - Sirikkadhey (From Remo ).m4a" },
     { title: "Nenchaadiye", artist: "Ankit Menon, Suhail Koya, Nihal Sadiq", duration: "3:00", src: "music/Ankit Menon, Suhail Koya, Nihal Sadiq - Nenchaadiye (From Prempaatta ).m4a" },
     { title: "Maduraikku", artist: "Benny Dayal, Arcith & Darshana", duration: "4:20", src: "music/Benny Dayal,Arcith & Darshana - Maduraikku.m4a" },
     { title: "Adiye", artist: "Dhibu Ninan Thomas, Kapil Kapilan", duration: "3:55", src: "music/Dhibu Ninan Thomas, Kapil Kapilan - Adiye (From Bachelor ).m4a" },
-    { title: "Uyirey", artist: "G. V. Prakash, Nakul Abhyankar", duration: "3:25", src: "music/G. V. Prakash, Nakul Abhyankar, Ramya Bhat Abhyankar, Vivek - Uyirey (From Amaran ) (Tamil).m4a" },
-    { title: "Thoominnal", artist: "Haricharan", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" },
-    { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
     { title: "Vennilave", artist: "Hariharan, Bombay Jayashri", duration: "4:10", src: "music/Hariharan, Bombay Jayashri - Vennilave.m4a" },
     { title: "Vennelave Vennelave", artist: "Hariharan, Sadhana Sargam", duration: "4:45", src: "music/Hariharan, Sadhana Sargam - Vennelave Vennelave.m4a" },
-    { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" },
-    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:15", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" },
-    { title: "Neeyilla Neram", artist: "Sooraj S Kurup, Harinarayanan BK", duration: "3:30", src: "music/Sooraj S Kurup, Harinarayanan BK - Neeyilla Neram.m4a" },
-    { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" }
+    { title: "Senjudare", artist: "Sai Abhyankkar, Harini, Adesh Krishna", duration: "3:15", src: "music/Sai Abhyankkar, Harini, Adesh Krishna - Senjudare (From O.M Operation Mole ).m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
