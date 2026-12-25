@@ -208,16 +208,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeTrackIdx = 0;
     let isPlaying = false;
+    let elapsedSeconds = 0;
+    let progressTimer = null;
+    const progressFill = document.getElementById("player-progress-fill");
+    const currentTimeEl = document.getElementById("player-current-time");
+
+    function parseDuration(str) {
+      const [m, s] = str.split(":").map(Number);
+      return (m || 0) * 60 + (s || 0);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateProgressUI() {
+      const track = CONFIG.playlist[activeTrackIdx];
+      const total = parseDuration(track?.duration || "3:30");
+      const pct = Math.min(100, (elapsedSeconds / total) * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(elapsedSeconds);
+    }
 
     function selectTrack(idx, autoPlay = true) {
       if (!CONFIG.playlist || !CONFIG.playlist.length) return;
       activeTrackIdx = (idx + CONFIG.playlist.length) % CONFIG.playlist.length;
       const track = CONFIG.playlist[activeTrackIdx];
+      elapsedSeconds = 0;
 
       if (vinylTitle) vinylTitle.textContent = track.title;
       if (playerTitle) playerTitle.textContent = track.title;
       if (playerArtist) playerArtist.textContent = track.artist;
       if (playerTotal) playerTotal.textContent = track.duration;
+      updateProgressUI();
 
       playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
         el.classList.toggle("playing", i === activeTrackIdx);
@@ -231,6 +256,45 @@ document.addEventListener("DOMContentLoaded", () => {
       turntable?.classList.toggle("is-playing", playing);
       eqBars?.classList.toggle("active", playing);
       if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
+
+      clearInterval(progressTimer);
+      if (playing) {
+        progressTimer = setInterval(() => {
+          const total = parseDuration(CONFIG.playlist[activeTrackIdx]?.duration || "3:30");
+          elapsedSeconds = (elapsedSeconds + 1) % (total + 1);
+          updateProgressUI();
+        }, 1000);
+      }
+    }
+
+    // Live 32-bar Spectrum Visualizer
+    const specCanvas = document.getElementById("spectrum-canvas");
+    if (specCanvas && !prefersReducedMotion) {
+      const sCtx = specCanvas.getContext("2d");
+      const bars = 36;
+      const heights = Array.from({ length: bars }, () => 8);
+
+      function drawSpectrum() {
+        specCanvas.width = specCanvas.offsetWidth;
+        specCanvas.height = specCanvas.offsetHeight;
+        sCtx.clearRect(0, 0, specCanvas.width, specCanvas.height);
+
+        const barW = specCanvas.width / bars;
+        for (let i = 0; i < bars; i++) {
+          const target = isPlaying
+            ? 20 + Math.sin(Date.now() * 0.005 + i * 0.45) * 35 + Math.random() * 45
+            : 6;
+          heights[i] += (target - heights[i]) * 0.14;
+
+          const grad = sCtx.createLinearGradient(0, specCanvas.height, 0, specCanvas.height - heights[i] * 2);
+          grad.addColorStop(0, "rgba(224, 118, 147, 0.35)");
+          grad.addColorStop(1, "rgba(255, 214, 224, 0.05)");
+          sCtx.fillStyle = grad;
+          sCtx.fillRect(i * barW + 4, specCanvas.height - heights[i] * 2, Math.max(4, barW - 8), heights[i] * 2);
+        }
+        requestAnimationFrame(drawSpectrum);
+      }
+      drawSpectrum();
     }
 
     if (playlistList && CONFIG.playlist) {
