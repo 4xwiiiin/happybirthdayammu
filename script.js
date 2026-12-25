@@ -243,6 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function setPlayingState(playing) {
       isPlaying = playing;
       cassette?.classList.toggle("is-playing", playing);
+      document.querySelector(".retro-deck")?.classList.toggle("is-playing", playing);
       if (lcdStatus) lcdStatus.textContent = playing ? "PLAYING" : "PAUSED";
       if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY";
 
