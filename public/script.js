@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeTrackIdx = 0;
     let isPlaying = false;
-    let isLoopAll = false;
+    let isLoopTrack = false;
     let isShuffle = false;
     const shuffleBtn = document.getElementById("shuffle-btn");
     const loopPlaylistBtn = document.getElementById("loop-playlist-btn");
@@ -275,25 +275,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
     audio.addEventListener("timeupdate", updateProgressUI);
     audio.addEventListener("ended", () => {
-      if (isShuffle && CONFIG.playlist.length > 1) {
+      if (isLoopTrack) {
+        audio.currentTime = 0;
+        updateProgressUI();
+        setPlayingState(true);
+      } else if (isShuffle && CONFIG.playlist.length > 1) {
         let randIdx = activeTrackIdx;
         while (randIdx === activeTrackIdx) {
           randIdx = Math.floor(Math.random() * CONFIG.playlist.length);
         }
         selectTrack(randIdx, true);
-      } else if (activeTrackIdx < CONFIG.playlist.length - 1 || isLoopAll) {
-        selectTrack(activeTrackIdx + 1, true);
       } else {
-        audio.currentTime = 0;
-        setPlayingState(false);
-        updateProgressUI();
+        selectTrack(activeTrackIdx + 1, true);
       }
     });
 
     loopPlaylistBtn?.addEventListener("click", () => {
-      isLoopAll = !isLoopAll;
-      loopPlaylistBtn.classList.toggle("active", isLoopAll);
-      loopPlaylistBtn.setAttribute("aria-pressed", String(isLoopAll));
+      isLoopTrack = !isLoopTrack;
+      audio.loop = isLoopTrack;
+      loopPlaylistBtn.classList.toggle("active", isLoopTrack);
+      loopPlaylistBtn.setAttribute("aria-pressed", String(isLoopTrack));
     });
 
     repeatBtn?.addEventListener("click", () => {
