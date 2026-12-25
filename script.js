@@ -28,7 +28,7 @@ const CONFIG = {
     { image: "images/memory-1.jpg", caption: "Golden hour & endless laughs" },
     { image: "images/memory-2.jpg", caption: "Our favorite little café" },
     { image: "images/memory-3.jpg", caption: "Chasing sunsets together" },
-    { image: "images/memory-4.svg", caption: "Silly moments I'll always treasure" },
+    { image: "images/memory-4.jpg", caption: "Silly moments I'll always treasure" },
     { image: "images/memory-5.svg", caption: "A day full of sunshine" },
     { image: "images/memory-6.svg", caption: "Here's to many more ♡" }
   ],
