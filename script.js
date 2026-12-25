@@ -48,6 +48,15 @@ const CONFIG = {
     { title: "Lover", artist: "Taylor Swift", duration: "3:41", src: "" },
     { title: "Perfect", artist: "Ed Sheeran", duration: "4:23", src: "" },
     { title: "Until I Found You", artist: "Stephen Sanchez", duration: "2:57", src: "" }
+  ],
+
+  gallery: [
+    { image: "images/memory-1.svg", caption: "Sweetest Smile" },
+    { image: "images/memory-2.svg", caption: "Warmest Heart" },
+    { image: "images/memory-3.svg", caption: "Golden Moments" },
+    { image: "images/memory-4.svg", caption: "Pure Joy" },
+    { image: "images/memory-5.svg", caption: "Brightest Days" },
+    { image: "images/memory-6.svg", caption: "Forever Cherished" }
   ]
 };
 
@@ -55,7 +64,7 @@ const CONFIG = {
    App Initialization
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise", "playlist"];
+  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise", "playlist", "gallery"];
   let currentIndex = 0;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -299,6 +308,32 @@ document.addEventListener("DOMContentLoaded", () => {
     playPauseBtn?.addEventListener("click", () => setPlayingState(!isPlaying));
     prevBtn?.addEventListener("click", () => selectTrack(activeTrackIdx - 1, true));
     nextBtn?.addEventListener("click", () => selectTrack(activeTrackIdx + 1, true));
+
+    // Gallery
+    const galleryGrid = document.getElementById("gallery-grid");
+    if (galleryGrid && CONFIG.gallery) {
+      galleryGrid.innerHTML = CONFIG.gallery
+        .map(
+          (item) => `
+          <button
+            type="button"
+            class="gallery-frame"
+            data-img="${item.image}"
+            data-caption="${item.caption}"
+            aria-label="View photo: ${item.caption}"
+          >
+            <img src="${item.image}" alt="${item.caption}" loading="lazy" />
+          </button>
+        `
+        )
+        .join("");
+
+      galleryGrid.querySelectorAll(".gallery-frame").forEach((frame) => {
+        frame.addEventListener("click", () => {
+          openLightbox(frame.dataset.img, frame.dataset.caption);
+        });
+      });
+    }
   }
 
   // Lightbox

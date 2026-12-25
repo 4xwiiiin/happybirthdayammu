@@ -1041,6 +1041,38 @@ button:focus-visible,
 }
 
 /* ==========================================================================
+   PAGE 7: GALLERY
+   ========================================================================== */
+.gallery-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.7rem, 1.8vw, 1.3rem);
+}
+
+.gallery-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  aspect-ratio: 4 / 3;
+  max-height: clamp(100px, 24vh, 210px);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.gallery-frame:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 34px rgba(160, 69, 95, 0.22);
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
    Lightbox Modal
    ========================================================================== */
 .lightbox {
@@ -1147,7 +1179,8 @@ button:focus-visible,
     gap: 0.65rem;
   }
 
-  .memories-grid {
+  .memories-grid,
+  .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
   }
