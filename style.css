@@ -786,8 +786,16 @@ button:focus-visible,
   color: #2b211e;
 }
 
+.playlist-split {
+  width: min(100%, 880px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(1.2rem, 3.5vw, 2.8rem);
+}
+
 .ivory-card {
-  width: min(90vw, 410px);
+  width: min(88vw, 370px);
   background: #f9f3e3;
   border-radius: 22px;
   padding: clamp(1rem, 2.4vh, 1.45rem);
@@ -948,6 +956,87 @@ button:focus-visible,
   background: #b8101c;
 }
 
+/* Right Side: Music List */
+.ivory-queue-panel {
+  background: rgba(249, 243, 227, 0.94);
+  border-radius: 20px;
+  padding: clamp(1rem, 2.2vh, 1.4rem);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ivory-queue-heading {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #a30b15;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(163, 11, 21, 0.15);
+}
+
+.ivory-queue {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.playlist-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.playlist-track:hover {
+  background: rgba(163, 11, 21, 0.08);
+}
+
+.playlist-track.playing {
+  background: rgba(163, 11, 21, 0.15);
+}
+
+.track-num {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #a30b15;
+  min-width: 1.4rem;
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.track-title {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1f1916;
+}
+
+.track-artist {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  color: #6e635c;
+}
+
+.track-duration {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.76rem;
+  color: #6e635c;
+}
+
 /* ==========================================================================
    Lightbox Modal
    ========================================================================== */
@@ -1033,14 +1122,11 @@ button:focus-visible,
   .home-layout,
   .letter-layout,
   .surprise-layout,
-  .am-studio {
+  .playlist-split {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 0.9rem;
-  }
-
-  .am-art-wrap {
-    width: clamp(140px, 34vw, 190px);
+    justify-items: center;
   }
 
   .home-content,
