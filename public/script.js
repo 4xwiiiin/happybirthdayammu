@@ -230,7 +230,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let activeTrackIdx = 0;
     let isPlaying = false;
-    let isRepeat = false;
     let isLoopAll = false;
     let isShuffle = false;
     const shuffleBtn = document.getElementById("shuffle-btn");
@@ -276,10 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     audio.addEventListener("timeupdate", updateProgressUI);
     audio.addEventListener("ended", () => {
-      if (isRepeat) {
-        audio.currentTime = 0;
-        setPlayingState(true);
-      } else if (isShuffle && CONFIG.playlist.length > 1) {
+      if (isShuffle && CONFIG.playlist.length > 1) {
         let randIdx = activeTrackIdx;
         while (randIdx === activeTrackIdx) {
           randIdx = Math.floor(Math.random() * CONFIG.playlist.length);
@@ -301,9 +297,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     repeatBtn?.addEventListener("click", () => {
-      isRepeat = !isRepeat;
-      repeatBtn.classList.toggle("active", isRepeat);
-      repeatBtn.setAttribute("aria-pressed", String(isRepeat));
+      audio.currentTime = 0;
+      updateProgressUI();
+      setPlayingState(true);
     });
 
     shuffleBtn?.addEventListener("click", () => {
