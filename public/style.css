@@ -947,7 +947,15 @@ button:focus-visible,
   font-size: 1.15rem;
   color: #2b211e;
   opacity: 0.85;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: transform 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.ivory-ctrl-btn svg {
+  display: block;
 }
 
 .ivory-ctrl-btn:hover {

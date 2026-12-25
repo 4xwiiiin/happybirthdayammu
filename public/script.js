@@ -231,8 +231,10 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeTrackIdx = 0;
     let isPlaying = false;
     let isRepeat = false;
+    let isLoopAll = false;
     let isShuffle = false;
     const shuffleBtn = document.getElementById("shuffle-btn");
+    const loopPlaylistBtn = document.getElementById("loop-playlist-btn");
     const repeatBtn = document.getElementById("repeat-btn");
     const moreBtn = document.getElementById("ivory-more-btn");
     const audio = new Audio();
@@ -283,9 +285,19 @@ document.addEventListener("DOMContentLoaded", () => {
           randIdx = Math.floor(Math.random() * CONFIG.playlist.length);
         }
         selectTrack(randIdx, true);
-      } else {
+      } else if (activeTrackIdx < CONFIG.playlist.length - 1 || isLoopAll) {
         selectTrack(activeTrackIdx + 1, true);
+      } else {
+        audio.currentTime = 0;
+        setPlayingState(false);
+        updateProgressUI();
       }
+    });
+
+    loopPlaylistBtn?.addEventListener("click", () => {
+      isLoopAll = !isLoopAll;
+      loopPlaylistBtn.classList.toggle("active", isLoopAll);
+      loopPlaylistBtn.setAttribute("aria-pressed", String(isLoopAll));
     });
 
     repeatBtn?.addEventListener("click", () => {
