@@ -88,8 +88,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Keyboard navigation (Left / Right arrows, Escape for lightbox)
   document.addEventListener("keydown", (e) => {
     const lightbox = document.getElementById("lightbox");
-    if (e.key === "Escape" && !lightbox.hidden) {
-      closeLightbox();
+    if (!lightbox.hidden) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowRight") stepLightbox(1);
+      else if (e.key === "ArrowLeft") stepLightbox(-1);
       return;
     }
 
@@ -310,12 +312,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (galleryGrid && CONFIG.gallery) {
       galleryGrid.innerHTML = CONFIG.gallery
         .map(
-          (item) => `
+          (item, idx) => `
           <button
             type="button"
             class="gallery-frame"
-            data-img="${item.image}"
-            data-caption="${item.caption}"
+            data-index="${idx}"
             aria-label="View photo: ${item.caption}"
           >
             <img src="${item.image}" alt="${item.caption}" loading="lazy" />
@@ -326,7 +327,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       galleryGrid.querySelectorAll(".gallery-frame").forEach((frame) => {
         frame.addEventListener("click", () => {
-          openLightbox(frame.dataset.img, frame.dataset.caption);
+          openLightboxList(CONFIG.gallery, Number(frame.dataset.index));
         });
       });
     }
@@ -336,12 +337,40 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+  let lightboxItems = [];
+  let lightboxIndex = 0;
+
+  function renderLightbox() {
+    const item = lightboxItems[lightboxIndex];
+    if (!item) return;
+    lightboxImg.src = item.image;
+    lightboxImg.alt = item.caption;
+    lightboxCaption.textContent = item.caption;
+    if (lightboxPrev) lightboxPrev.disabled = lightboxIndex <= 0;
+    if (lightboxNext) lightboxNext.disabled = lightboxIndex >= lightboxItems.length - 1;
+  }
 
   function openLightbox(src, caption) {
-    lightboxImg.src = src;
-    lightboxImg.alt = caption;
-    lightboxCaption.textContent = caption;
+    lightboxItems = [{ image: src, caption }];
+    lightboxIndex = 0;
+    renderLightbox();
     lightbox.hidden = false;
+  }
+
+  function openLightboxList(items, index) {
+    lightboxItems = items;
+    lightboxIndex = index;
+    renderLightbox();
+    lightbox.hidden = false;
+  }
+
+  function stepLightbox(delta) {
+    const next = lightboxIndex + delta;
+    if (next < 0 || next >= lightboxItems.length) return;
+    lightboxIndex = next;
+    renderLightbox();
   }
 
   function closeLightbox() {
@@ -349,6 +378,8 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxImg.src = "";
   }
 
+  lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+  lightboxNext?.addEventListener("click", () => stepLightbox(1));
   document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
   document.getElementById("lightbox-backdrop")?.addEventListener("click", closeLightbox);
 
