@@ -189,62 +189,47 @@
       </div>
     </section>
 
-    <!-- PAGE 6: PLAYLIST (Classic Retro Cassette Deck) -->
+    <!-- PAGE 6: PLAYLIST (Apple Music × Romantic Rose Theme) -->
     <section id="page-playlist" class="page page-playlist" data-page="playlist" aria-labelledby="playlist-heading">
-      <div class="retro-studio">
-        <!-- Left: Classic Retro Cassette Tape -->
-        <div class="cassette-stage">
-          <div class="cassette" id="cassette">
-            <span class="screw tl"></span><span class="screw tr"></span>
-            <span class="screw bl"></span><span class="screw br"></span>
-            <div class="cassette-label">
-              <div class="cassette-label-top">
-                <span>SIDE A</span>
-                <span>AMMU'S MIXTAPE</span>
-              </div>
-              <p class="cassette-track-name" id="cassette-title">Golden Hour</p>
-              <div class="cassette-window">
-                <div class="reel" id="reel-left"><span></span><span></span><span></span></div>
-                <div class="tape-bridge"></div>
-                <div class="reel" id="reel-right"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="cassette-bottom"></div>
+      <div class="am-studio">
+        <!-- Left: Large Elevated Album Art -->
+        <div class="am-art-stage">
+          <div class="am-art-wrap" id="am-art-wrap">
+            <img
+              id="am-album-art"
+              src="images/memory-1.svg"
+              alt="Album artwork"
+              class="am-album-art"
+            />
           </div>
         </div>
 
-        <!-- Right: Vintage Hi-Fi Deck & Tracklist -->
-        <div class="retro-deck">
-          <!-- Analog VU Meters -->
-          <div class="vu-meters" aria-hidden="true">
-            <div class="vu-meter">
-              <span class="vu-label">L</span>
-              <div class="vu-scale"></div>
-              <div class="vu-needle"></div>
-            </div>
-            <div class="vu-meter">
-              <span class="vu-label">R</span>
-              <div class="vu-scale"></div>
-              <div class="vu-needle"></div>
-            </div>
+        <!-- Right: Frosted Glass Now Playing & Up Next -->
+        <div class="am-player">
+          <div class="am-now-playing">
+            <p class="am-kicker">APPLE MUSIC • AMMU'S MIX</p>
+            <h2 id="playlist-heading" class="am-title">Golden Hour</h2>
+            <p id="player-track-artist" class="am-artist">JVKE</p>
           </div>
 
-          <div class="retro-lcd">
-            <div class="lcd-top">
-              <span id="lcd-status">READY</span>
+          <div class="am-progress-wrap">
+            <div class="am-progress-bar">
+              <div class="am-progress-fill" id="player-progress-fill"></div>
+            </div>
+            <div class="am-times">
               <span id="player-current-time">0:00</span>
+              <span id="player-total-time">3:29</span>
             </div>
-            <h2 id="playlist-heading" class="lcd-title">Golden Hour</h2>
-            <p id="player-track-artist" class="lcd-artist">JVKE</p>
           </div>
 
-          <div class="retro-controls">
-            <button type="button" id="prev-track-btn" class="retro-btn" aria-label="Previous track">⏮ PREV</button>
-            <button type="button" id="play-pause-btn" class="retro-btn retro-btn-play" aria-label="Play or pause">▶ PLAY</button>
-            <button type="button" id="next-track-btn" class="retro-btn" aria-label="Next track">NEXT ⏭</button>
+          <div class="am-controls">
+            <button type="button" id="prev-track-btn" class="am-ctrl-btn" aria-label="Previous track">⏮</button>
+            <button type="button" id="play-pause-btn" class="am-play-btn" aria-label="Play or pause">▶</button>
+            <button type="button" id="next-track-btn" class="am-ctrl-btn" aria-label="Next track">⏭</button>
           </div>
 
-          <ul id="playlist-list" class="retro-queue">
+          <div class="am-queue-header">Playing Next</div>
+          <ul id="playlist-list" class="am-queue">
             <!-- Populated dynamically from CONFIG.playlist -->
           </ul>
         </div>

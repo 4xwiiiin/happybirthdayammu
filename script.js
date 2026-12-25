@@ -194,22 +194,23 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Retro Cassette Deck
+    // Apple Music × Romantic Rose Player
     const playlistList = document.getElementById("playlist-list");
-    const cassette = document.getElementById("cassette");
-    const lcdStatus = document.getElementById("lcd-status");
+    const amArtWrap = document.getElementById("am-art-wrap");
+    const amAlbumArt = document.getElementById("am-album-art");
     const playPauseBtn = document.getElementById("play-pause-btn");
     const prevBtn = document.getElementById("prev-track-btn");
     const nextBtn = document.getElementById("next-track-btn");
-    const cassetteTitle = document.getElementById("cassette-title");
     const playerTitle = document.getElementById("playlist-heading");
     const playerArtist = document.getElementById("player-track-artist");
+    const playerTotal = document.getElementById("player-total-time");
+    const progressFill = document.getElementById("player-progress-fill");
+    const currentTimeEl = document.getElementById("player-current-time");
 
     let activeTrackIdx = 0;
     let isPlaying = false;
     let elapsedSeconds = 0;
     let progressTimer = null;
-    const currentTimeEl = document.getElementById("player-current-time");
 
     function parseDuration(str) {
       const [m, s] = str.split(":").map(Number);
@@ -222,16 +223,27 @@ document.addEventListener("DOMContentLoaded", () => {
       return `${m}:${String(s).padStart(2, "0")}`;
     }
 
+    function updateProgressUI() {
+      const track = CONFIG.playlist[activeTrackIdx];
+      const total = parseDuration(track?.duration || "3:30");
+      const pct = Math.min(100, (elapsedSeconds / total) * 100);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      if (currentTimeEl) currentTimeEl.textContent = formatTime(elapsedSeconds);
+    }
+
     function selectTrack(idx, autoPlay = true) {
       if (!CONFIG.playlist || !CONFIG.playlist.length) return;
       activeTrackIdx = (idx + CONFIG.playlist.length) % CONFIG.playlist.length;
       const track = CONFIG.playlist[activeTrackIdx];
       elapsedSeconds = 0;
 
-      if (cassetteTitle) cassetteTitle.textContent = track.title;
+      if (amAlbumArt && CONFIG.memories?.[activeTrackIdx % CONFIG.memories.length]) {
+        amAlbumArt.src = CONFIG.memories[activeTrackIdx % CONFIG.memories.length].image;
+      }
       if (playerTitle) playerTitle.textContent = track.title;
       if (playerArtist) playerArtist.textContent = track.artist;
-      if (currentTimeEl) currentTimeEl.textContent = "0:00";
+      if (playerTotal) playerTotal.textContent = track.duration;
+      updateProgressUI();
 
       playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
         el.classList.toggle("playing", i === activeTrackIdx);
@@ -242,17 +254,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setPlayingState(playing) {
       isPlaying = playing;
-      cassette?.classList.toggle("is-playing", playing);
-      document.querySelector(".retro-deck")?.classList.toggle("is-playing", playing);
-      if (lcdStatus) lcdStatus.textContent = playing ? "PLAYING" : "PAUSED";
-      if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚ PAUSE" : "▶ PLAY";
+      amArtWrap?.classList.toggle("is-playing", playing);
+      if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
 
       clearInterval(progressTimer);
       if (playing) {
         progressTimer = setInterval(() => {
           const total = parseDuration(CONFIG.playlist[activeTrackIdx]?.duration || "3:30");
           elapsedSeconds = (elapsedSeconds + 1) % (total + 1);
-          if (currentTimeEl) currentTimeEl.textContent = formatTime(elapsedSeconds);
+          updateProgressUI();
         }, 1000);
       }
     }
