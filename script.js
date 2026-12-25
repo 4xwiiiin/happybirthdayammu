@@ -194,13 +194,50 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Playlist
+    // Playlist Studio
     const playlistList = document.getElementById("playlist-list");
+    const turntable = document.getElementById("turntable");
+    const eqBars = document.getElementById("eq-bars");
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const prevBtn = document.getElementById("prev-track-btn");
+    const nextBtn = document.getElementById("next-track-btn");
+    const vinylTitle = document.getElementById("vinyl-title");
+    const playerTitle = document.getElementById("playlist-heading");
+    const playerArtist = document.getElementById("player-track-artist");
+    const playerTotal = document.getElementById("player-total-time");
+
+    let activeTrackIdx = 0;
+    let isPlaying = false;
+
+    function selectTrack(idx, autoPlay = true) {
+      if (!CONFIG.playlist || !CONFIG.playlist.length) return;
+      activeTrackIdx = (idx + CONFIG.playlist.length) % CONFIG.playlist.length;
+      const track = CONFIG.playlist[activeTrackIdx];
+
+      if (vinylTitle) vinylTitle.textContent = track.title;
+      if (playerTitle) playerTitle.textContent = track.title;
+      if (playerArtist) playerArtist.textContent = track.artist;
+      if (playerTotal) playerTotal.textContent = track.duration;
+
+      playlistList?.querySelectorAll(".playlist-track").forEach((el, i) => {
+        el.classList.toggle("playing", i === activeTrackIdx);
+      });
+
+      if (autoPlay) setPlayingState(true);
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      turntable?.classList.toggle("is-playing", playing);
+      eqBars?.classList.toggle("active", playing);
+      if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
+    }
+
     if (playlistList && CONFIG.playlist) {
       playlistList.innerHTML = CONFIG.playlist
         .map(
           (track, idx) => `
-          <li class="playlist-track" data-index="${idx}">
+          <li class="playlist-track ${idx === 0 ? "playing" : ""}" data-index="${idx}">
             <span class="track-num">${String(idx + 1).padStart(2, "0")}</span>
             <div class="track-info">
               <span class="track-title">${track.title}</span>
@@ -214,11 +251,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       playlistList.querySelectorAll(".playlist-track").forEach((item) => {
         item.addEventListener("click", () => {
-          const isActive = item.classList.contains("playing");
-          playlistList.querySelectorAll(".playlist-track").forEach((el) => el.classList.remove("playing"));
-          if (!isActive) item.classList.add("playing");
+          selectTrack(Number(item.dataset.index), true);
         });
       });
+
+      playPauseBtn?.addEventListener("click", () => setPlayingState(!isPlaying));
+      prevBtn?.addEventListener("click", () => selectTrack(activeTrackIdx - 1, true));
+      nextBtn?.addEventListener("click", () => selectTrack(activeTrackIdx + 1, true));
     }
   }
 
