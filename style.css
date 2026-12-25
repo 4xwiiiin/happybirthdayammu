@@ -456,6 +456,14 @@ button:focus-visible,
   display: block;
 }
 
+.polaroid:nth-child(1) img {
+  object-position: center 42%;
+}
+
+.polaroid:nth-child(3) img {
+  object-position: center 75%;
+}
+
 .polaroid-caption {
   margin-top: 0.45rem;
   font-size: clamp(0.78rem, 1.2vw, 0.98rem);
