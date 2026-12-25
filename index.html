@@ -34,6 +34,7 @@
         <li><button type="button" class="nav-link" data-nav="surprise" role="tab" aria-selected="false">Surprise</button></li>
         <li><button type="button" class="nav-link" data-nav="playlist" role="tab" aria-selected="false">Playlist</button></li>
         <li><button type="button" class="nav-link" data-nav="gallery" role="tab" aria-selected="false">Gallery</button></li>
+        <li><button type="button" class="nav-link" data-nav="calendar" role="tab" aria-selected="false">Calendar</button></li>
       </ul>
     </nav>
   </header>
@@ -267,6 +268,36 @@
 
         <div id="gallery-grid" class="gallery-grid">
           <!-- Populated dynamically from CONFIG.gallery -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 8: CALENDAR -->
+    <section id="page-calendar" class="page" data-page="calendar" aria-labelledby="calendar-heading">
+      <div class="page-inner">
+        <header class="section-header">
+          <p class="small-caps-label">SPECIAL DATES</p>
+          <h2 id="calendar-heading" class="script-subtitle">Our Calendar</h2>
+        </header>
+
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button type="button" id="cal-prev-btn" class="cal-nav-btn" aria-label="Previous month">‹</button>
+            <h3 id="cal-month-label" class="cal-month-label">December 2026</h3>
+            <button type="button" id="cal-next-btn" class="cal-nav-btn" aria-label="Next month">›</button>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+
+          <div id="calendar-grid" class="calendar-grid" role="grid" aria-label="Monthly calendar">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div id="calendar-note" class="calendar-note" aria-live="polite">
+            Tap any highlighted date to see a special note ♡
+          </div>
         </div>
       </div>
     </section>

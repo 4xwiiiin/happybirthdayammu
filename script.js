@@ -64,14 +64,19 @@ const CONFIG = {
   gallery: Array.from({ length: 54 }, (_, i) => ({
     image: `images/memory-${(i % 6) + 1}.svg`,
     caption: `Photo ${i + 1}`
-  }))
+  })),
+
+  // Calendar special dates ("MM-DD": "Note")
+  calendarEvents: {
+    "12-26": "Today — Celebrating Ammu ♡"
+  }
 };
 
 /* ==========================================================================
    App Initialization
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
-  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise", "playlist", "gallery"];
+  const PAGE_ORDER = ["home", "wishes", "memories", "letter", "surprise", "playlist", "gallery", "calendar"];
   let currentIndex = 0;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -444,6 +449,97 @@ document.addEventListener("DOMContentLoaded", () => {
           openLightboxList(CONFIG.gallery, Number(frame.dataset.index));
         });
       });
+    }
+
+    // Calendar
+    const calGrid = document.getElementById("calendar-grid");
+    const calMonthLabel = document.getElementById("cal-month-label");
+    const calNote = document.getElementById("calendar-note");
+    const calPrevBtn = document.getElementById("cal-prev-btn");
+    const calNextBtn = document.getElementById("cal-next-btn");
+
+    if (calGrid && calMonthLabel) {
+      const today = new Date();
+      let viewYear = today.getFullYear();
+      let viewMonth = today.getMonth();
+      let selectedKey = `${String(viewMonth + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+      const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      function renderCalendar() {
+        calMonthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const cells = [];
+
+        for (let i = 0; i < firstDay; i++) {
+          cells.push(`<span class="calendar-day empty" aria-hidden="true"></span>`);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = `${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const isToday =
+            d === today.getDate() &&
+            viewMonth === today.getMonth() &&
+            viewYear === today.getFullYear();
+          const hasEvent = Boolean(CONFIG.calendarEvents?.[key]);
+          const isSelected = key === selectedKey;
+          const classes = [
+            "calendar-day",
+            isToday ? "is-today" : "",
+            hasEvent ? "has-event" : "",
+            isSelected ? "selected" : ""
+          ].filter(Boolean).join(" ");
+
+          cells.push(
+            `<button type="button" class="${classes}" data-key="${key}" data-day="${d}" aria-label="${monthNames[viewMonth]} ${d}, ${viewYear}">${d}</button>`
+          );
+        }
+
+        calGrid.innerHTML = cells.join("");
+
+        calGrid.querySelectorAll(".calendar-day[data-key]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedKey = btn.dataset.key;
+            calGrid.querySelectorAll(".calendar-day").forEach((el) => el.classList.remove("selected"));
+            btn.classList.add("selected");
+            const note = CONFIG.calendarEvents?.[selectedKey];
+            if (calNote) {
+              calNote.textContent = note
+                ? `${monthNames[viewMonth]} ${btn.dataset.day}: ${note}`
+                : `${monthNames[viewMonth]} ${btn.dataset.day}, ${viewYear}`;
+            }
+          });
+        });
+
+        const initialNote = CONFIG.calendarEvents?.[selectedKey];
+        if (calNote && initialNote && Number(selectedKey.split("-")[0]) - 1 === viewMonth) {
+          calNote.textContent = `${monthNames[viewMonth]} ${Number(selectedKey.split("-")[1])}: ${initialNote}`;
+        }
+      }
+
+      calPrevBtn?.addEventListener("click", () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderCalendar();
+      });
+
+      calNextBtn?.addEventListener("click", () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderCalendar();
+      });
+
+      renderCalendar();
     }
   }
 
