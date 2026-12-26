@@ -34,11 +34,10 @@ const CONFIG = {
   ],
 
   letterText:
-    "On your special day, I just want you to know...\n" +
-    "You are kind, you are beautiful, you are enough.\n" +
-    "Thank you for being you and for making life brighter just by existing.\n" +
-    "I hope all your dreams come true and you always feel loved, today and always. ♡\n" +
-    "Happy Birthday once again! With lots of love,",
+    "Happy Birthday! ❤️\n\n" +
+    "I don't really know how to put everything into words, but I just want you to know that you are still someone special to me. No matter how much things have changed or how life has taken us in different directions, I genuinely wish nothing but happiness for you🤍. Some people come into our lives and leave behind memories that will always have a big place in our hearts, and you are one i have among those people 🧿🫠.\n\n" +
+    "I hope this new chapter of your life brings you all the happiness, peace and success you deserve🧿🫂. I hope you get everything you've been wishing for, achieve all your dreams and find a thousand reasons to smile every single day🥹🤍. Never let anything make you doubt your worth, because you deserve so many beautiful things in life🤍💎.\n\n" +
+    "I may not always be a part of your everyday life, and maybe we don't talk like we used to, but that doesn't mean I don't wish the best for you. There will be always my whole heart that wishes to see you happy. I'm genuinely glad 🫠🤍",
 
   finalSurpriseMessage:
     "Make a wish! May every single dream in your heart come true this year and always. Today you turn 18, and this is your first step towards turning your own dreams into reality. Walk forward with courage and believe in yourself, because your best chapters are just beginning. Happy Birthday! ♡",
