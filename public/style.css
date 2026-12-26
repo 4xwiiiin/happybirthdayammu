@@ -775,15 +775,20 @@ button:focus-visible,
   color: #fde4ea;
 }
 
+.surprise-cta-group {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .surprise-hint {
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: center;
-  gap: 0.1rem;
-  margin: -0.45rem 0 -0.35rem;
+  gap: 0.15rem;
   color: #ffd6e0;
-  opacity: 0.9;
+  opacity: 0.92;
   pointer-events: none;
   text-align: center;
 }
