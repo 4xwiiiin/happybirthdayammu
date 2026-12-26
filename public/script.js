@@ -690,6 +690,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
   lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
   lightboxNext?.addEventListener("click", () => stepLightbox(1));
+
+  // Download currently open full-size photo as JPG (iOS Web Share API, direct download on Android/Desktop)
+  const lightboxDownload = document.getElementById("lightbox-download");
+  async function convertBlobToJpg(blob) {
+    if (blob.type === "image/jpeg" || blob.type === "image/jpg") return blob;
+    const imgUrl = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = imgUrl;
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      return await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.94));
+    } finally {
+      URL.revokeObjectURL(imgUrl);
+    }
+  }
+
+  lightboxDownload?.addEventListener("click", async (e) => {
+    e.stopPropagation();
+    const item = lightboxItems[lightboxIndex];
+    if (!item?.image) return;
+
+    lightboxDownload.disabled = true;
+    try {
+      const res = await fetch(encodeURI(item.image));
+      const rawBlob = await res.blob();
+      const jpgBlob = await convertBlobToJpg(rawBlob);
+      const baseName = item.image.split("/").pop().replace(/\.[^.]+$/, "");
+      const fileName = `${baseName}.jpg`;
+
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+      if (isIOS && navigator.canShare && navigator.share) {
+        const file = new File([jpgBlob], fileName, { type: "image/jpeg" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          return;
+        }
+      }
+
+      const url = URL.createObjectURL(jpgBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        console.error("Photo download failed:", err);
+      }
+    } finally {
+      lightboxDownload.disabled = false;
+    }
+  });
   document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
   document.getElementById("lightbox-backdrop")?.addEventListener("click", closeLightbox);
 
