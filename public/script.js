@@ -494,10 +494,12 @@ document.addEventListener("DOMContentLoaded", () => {
         for (let d = 1; d <= daysInMonth; d++) {
           const key = `01-${String(d).padStart(2, "0")}`;
           const hasEvent = Boolean(CONFIG.calendarEvents?.[key]);
+          const isSpecial = d === 9;
           const isSelected = key === selectedKey;
           const classes = [
             "calendar-day",
             hasEvent ? "has-event" : "",
+            isSpecial ? "is-special-love" : "",
             isSelected ? "selected" : ""
           ].filter(Boolean).join(" ");
 

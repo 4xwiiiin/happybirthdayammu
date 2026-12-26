@@ -1317,6 +1317,26 @@ button:focus-visible,
   font-weight: 700;
 }
 
+.calendar-day.is-special-love {
+  position: relative;
+  font-weight: 700;
+  color: #8f1d2c;
+  background: rgba(235, 87, 108, 0.14);
+}
+
+.calendar-day.is-special-love::before {
+  content: "♥";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  color: rgba(230, 57, 70, 0.26);
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .calendar-day.has-event::after {
   content: "♥";
   position: absolute;
