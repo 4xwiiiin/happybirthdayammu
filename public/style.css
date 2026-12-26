@@ -1544,8 +1544,39 @@ button:focus-visible,
   .playlist-split {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 0.9rem;
+    gap: 0.7rem;
     justify-items: center;
+  }
+
+  .page-playlist {
+    padding-top: clamp(5.8rem, 13vh, 7.2rem);
+    padding-bottom: 0.75rem;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .ivory-card {
+    width: min(92vw, 370px);
+    padding: 0.75rem 0.9rem;
+    gap: 0.55rem;
+  }
+
+  .ivory-art-window {
+    max-height: 20dvh;
+    aspect-ratio: 16 / 9;
+  }
+
+  .playlist-tagline {
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+  }
+
+  .ivory-queue-panel {
+    padding: 0.65rem 0.85rem;
+    gap: 0.45rem;
+  }
+
+  .ivory-queue {
+    max-height: 28dvh;
   }
 
   .home-content,
