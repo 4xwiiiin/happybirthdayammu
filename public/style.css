@@ -1320,8 +1320,9 @@ button:focus-visible,
 .calendar-day.is-special-love {
   position: relative;
   font-weight: 700;
-  color: #8f1d2c;
-  background: rgba(235, 87, 108, 0.14);
+  color: #ffffff;
+  background: transparent;
+  isolation: isolate;
 }
 
 .calendar-day.is-special-love::before {
@@ -1330,11 +1331,12 @@ button:focus-visible,
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
-  color: rgba(230, 57, 70, 0.26);
+  font-size: clamp(2.1rem, 3.8vw, 2.75rem);
+  color: #e62e3d;
   line-height: 1;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
+  filter: drop-shadow(0 3px 8px rgba(230, 46, 61, 0.35));
 }
 
 .calendar-day.has-event::after {
