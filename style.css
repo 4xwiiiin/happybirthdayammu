@@ -1340,15 +1340,30 @@ button:focus-visible,
 }
 
 .calendar-day.is-red-round {
+  position: relative;
   background: #e62e3d;
   color: #ffffff;
   font-weight: 700;
   border-radius: 50%;
   box-shadow: 0 3px 8px rgba(230, 46, 61, 0.32);
+  z-index: 1;
 }
 
 .calendar-day.is-red-round:hover {
   background: #cf2231;
+}
+
+.calendar-day.is-red-round[data-day="19"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 12px);
+  height: 6px;
+  background: #e62e3d;
+  transform: translateY(-50%);
+  z-index: -1;
+  pointer-events: none;
 }
 
 .calendar-day.has-event::after {
