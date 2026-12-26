@@ -1339,6 +1339,18 @@ button:focus-visible,
   filter: drop-shadow(0 3px 6px rgba(230, 46, 61, 0.35));
 }
 
+.calendar-day.is-red-round {
+  background: #e62e3d;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(230, 46, 61, 0.32);
+}
+
+.calendar-day.is-red-round:hover {
+  background: #cf2231;
+}
+
 .calendar-day.has-event::after {
   content: "♥";
   position: absolute;

@@ -477,11 +477,13 @@ document.addEventListener("DOMContentLoaded", () => {
           const key = `01-${String(d).padStart(2, "0")}`;
           const hasEvent = Boolean(CONFIG.calendarEvents?.[key]);
           const isSpecial = d === 9;
+          const isRedRound = d === 19 || d === 20;
           const isSelected = key === selectedKey;
           const classes = [
             "calendar-day",
             hasEvent ? "has-event" : "",
             isSpecial ? "is-special-love" : "",
+            isRedRound ? "is-red-round" : "",
             isSelected ? "selected" : ""
           ].filter(Boolean).join(" ");
 
