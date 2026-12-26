@@ -41,7 +41,7 @@ const CONFIG = {
     "Happy Birthday once again! With lots of love,",
 
   finalSurpriseMessage:
-    "Make a wish! May every single dream in your heart come true this year and always. Happy Birthday! ♡",
+    "Make a wish! May every single dream in your heart come true this year and always. Today you turn 18, and this is your first step towards turning your own dreams into reality. Walk forward with courage and believe in yourself, because your best chapters are just beginning. Happy Birthday! ♡",
 
   playlist: [
     { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", composer: "A. R. Rahman", singers: "Vijay Prakash, Shweta Mohan", releaseDate: "May 13, 2013", duration: "5:13", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
