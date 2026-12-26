@@ -1,9 +1,9 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    PERSONALIZATION CONFIG - Edit everything here!
    ========================================================================== */
 const CONFIG = {
   recipientName: "AMMU",
-  senderName: "With all my love ♡",
+  senderName: "With all my love â™¡",
 
   wishes: [
     {
@@ -20,28 +20,28 @@ const CONFIG = {
     },
     {
       num: "04",
-      text: "Never forget how deeply you are appreciated, celebrated, and loved—today and always."
+      text: "Never forget how deeply you are appreciated, celebrated, and lovedâ€”today and always."
     }
   ],
 
   memories: [
     { image: "images/memory-1.jpg", caption: "Golden hour & endless laughs" },
-    { image: "images/memory-2.jpg", caption: "Our favorite little café" },
+    { image: "images/memory-2.jpg", caption: "Our favorite little cafÃ©" },
     { image: "images/memory-3.jpg", caption: "Chasing sunsets together" },
     { image: "images/memory-4.jpg", caption: "Silly moments I'll always treasure" },
     { image: "images/memory-5.jpg", caption: "A day full of sunshine" },
-    { image: "images/memory-6.jpg", caption: "Here's to many more ♡" }
+    { image: "images/memory-6.jpg", caption: "Here's to many more â™¡" }
   ],
 
   letterText:
     "On your special day, I just want you to know...\n" +
     "You are kind, you are beautiful, you are enough.\n" +
     "Thank you for being you and for making life brighter just by existing.\n" +
-    "I hope all your dreams come true and you always feel loved, today and always. ♡\n" +
+    "I hope all your dreams come true and you always feel loved, today and always. â™¡\n" +
     "Happy Birthday once again! With lots of love,",
 
   finalSurpriseMessage:
-    "Make a wish! May every single dream in your heart come true this year and always. Today you turn 18, and this is your first step towards turning your own dreams into reality. Walk forward with courage and believe in yourself, because your best chapters are just beginning. Happy Birthday! ♡",
+    "Make a wish! May every single dream in your heart come true this year and always. Today you turn 18, and this is your first step towards turning your own dreams into reality. Walk forward with courage and believe in yourself, because your best chapters are just beginning. Happy Birthday! â™¡",
 
   playlist: [
     { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", composer: "A. R. Rahman", singers: "Vijay Prakash, Shweta Mohan", releaseDate: "May 13, 2013", duration: "5:13", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" },
@@ -61,17 +61,111 @@ const CONFIG = {
     { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", composer: "Vishal Chandrashekhar", singers: "K. S. Harisankar, Sinduri Vishal", releaseDate: "Jul 18, 2022", duration: "3:52", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" }
   ],
 
-  gallery: Array.from({ length: 54 }, (_, i) => ({
-    image: `images/memory-${(i % 6) + 1}.svg`,
-    caption: `Photo ${i + 1}`
-  })),
+  gallery: [
+    { image: "pictures/IMG_20250820_002600_548.jpg", caption: "Photo 1" },
+    { image: "pictures/IMG_20251027_020416_879.jpg", caption: "Photo 2" },
+    { image: "pictures/IMG_20251111_071413_550.jpg", caption: "Photo 3" },
+    { image: "pictures/IMG_20251111_084301_535.jpg", caption: "Photo 4" },
+    { image: "pictures/IMG_20251111_084310_356.jpg", caption: "Photo 5" },
+    { image: "pictures/IMG_20251111_084323_679.jpg", caption: "Photo 6" },
+    { image: "pictures/IMG_20251111_084329_515.jpg", caption: "Photo 7" },
+    { image: "pictures/IMG_20251111_084341_077.jpg", caption: "Photo 8" },
+    { image: "pictures/IMG_20251111_084352_925.jpg", caption: "Photo 9" },
+    { image: "pictures/IMG_20251111_084447_626.jpg", caption: "Photo 10" },
+    { image: "pictures/IMG_20251111_084550_049.jpg", caption: "Photo 11" },
+    { image: "pictures/IMG_20251206_172331.jpg", caption: "Photo 12" },
+    { image: "pictures/IMG_20251213_082744_747.jpg", caption: "Photo 13" },
+    { image: "pictures/IMG_20260115_144920_041.jpg", caption: "Photo 14" },
+    { image: "pictures/IMG_20260225_231310_774.jpg", caption: "Photo 15" },
+    { image: "pictures/IMG_20260311_200608_827.jpg", caption: "Photo 16" },
+    { image: "pictures/IMG_20260311_200613_125.jpg", caption: "Photo 17" },
+    { image: "pictures/IMG_20260311_200615_686.jpg", caption: "Photo 18" },
+    { image: "pictures/IMG_20260311_200637_747.jpg", caption: "Photo 19" },
+    { image: "pictures/IMG_20260311_200640_214.jpg", caption: "Photo 20" },
+    { image: "pictures/IMG_20260311_200642_669.jpg", caption: "Photo 21" },
+    { image: "pictures/IMG_20260311_200645_148.jpg", caption: "Photo 22" },
+    { image: "pictures/IMG_20260311_200647_354.jpg", caption: "Photo 23" },
+    { image: "pictures/IMG_20260311_200651_482.jpg", caption: "Photo 24" },
+    { image: "pictures/IMG_20260311_200653_969.jpg", caption: "Photo 25" },
+    { image: "pictures/IMG_20260408_095645_079.jpg", caption: "Photo 26" },
+    { image: "pictures/IMG_20260411_174553_693.jpg", caption: "Photo 27" },
+    { image: "pictures/IMG_20260413_095518_643.jpg", caption: "Photo 28" },
+    { image: "pictures/IMG_20260414_110615_889.jpg", caption: "Photo 29" },
+    { image: "pictures/IMG_20260422_184353_673.jpg", caption: "Photo 30" },
+    { image: "pictures/IMG_20260503_183306_197.jpg", caption: "Photo 31" },
+    { image: "pictures/IMG_20260623_142634_339.jpg", caption: "Photo 32" },
+    { image: "pictures/IMG_20261015_202501_563.jpg", caption: "Photo 33" },
+    { image: "pictures/IMG_20261015_202504_277.jpg", caption: "Photo 34" },
+    { image: "pictures/IMG_20261226_212621.jpg", caption: "Photo 35" },
+    { image: "pictures/IMG_20261226_212659.jpg", caption: "Photo 36" },
+    { image: "pictures/IMG_20261226_212747.jpg", caption: "Photo 37" },
+    { image: "pictures/IMG_20261226_212811.jpg", caption: "Photo 38" },
+    { image: "pictures/IMG20250825104739.jpg", caption: "Photo 39" },
+    { image: "pictures/IMG20250825105434.jpg", caption: "Photo 40" },
+    { image: "pictures/IMG-20250909-WA0014.jpg", caption: "Photo 41" },
+    { image: "pictures/IMG20251210162921.jpg", caption: "Photo 42" },
+    { image: "pictures/IMG20251210162925.jpg", caption: "Photo 43" },
+    { image: "pictures/IMG20251229133836.jpg", caption: "Photo 44" },
+    { image: "pictures/IMG20251229133837.jpg", caption: "Photo 45" },
+    { image: "pictures/IMG-20260115-WA0007.jpg", caption: "Photo 46" },
+    { image: "pictures/IMG-20260311-WA0013(1).jpg", caption: "Photo 47" },
+    { image: "pictures/IMG-20260311-WA0014.jpg", caption: "Photo 48" },
+    { image: "pictures/IMG20260701173722.jpg", caption: "Photo 49" },
+    { image: "pictures/IMG20260701173728.jpg", caption: "Photo 50" },
+    { image: "pictures/IMG20260701173747.jpg", caption: "Photo 51" },
+    { image: "pictures/IMG20260702161057.jpg", caption: "Photo 52" },
+    { image: "pictures/IMG20260702161102.jpg", caption: "Photo 53" },
+    { image: "pictures/IMG20260724214633.jpg", caption: "Photo 54" },
+    { image: "pictures/IMG20260724214707.jpg", caption: "Photo 55" },
+    { image: "pictures/IMG20260724214852.jpg", caption: "Photo 56" },
+    { image: "pictures/IMG20260724220342.jpg", caption: "Photo 57" },
+    { image: "pictures/IMG20260724220344.jpg", caption: "Photo 58" },
+    { image: "pictures/IMG20260726175300.jpg", caption: "Photo 59" },
+    { image: "pictures/IMG20260726175301.jpg", caption: "Photo 60" },
+    { image: "pictures/IMG20260726175303.jpg", caption: "Photo 61" },
+    { image: "pictures/IMG20260726175316.jpg", caption: "Photo 62" },
+    { image: "pictures/IMG20260726175318.jpg", caption: "Photo 63" },
+    { image: "pictures/IMG20260726175333.jpg", caption: "Photo 64" },
+    { image: "pictures/IMG20260726175338.jpg", caption: "Photo 65" },
+    { image: "pictures/IMG20260726175602.jpg", caption: "Photo 66" },
+    { image: "pictures/IMG20260726175604.jpg", caption: "Photo 67" },
+    { image: "pictures/IMG20260726175706.jpg", caption: "Photo 68" },
+    { image: "pictures/IMG20260726175710.jpg", caption: "Photo 69" },
+    { image: "pictures/IMG20260726175719.jpg", caption: "Photo 70" },
+    { image: "pictures/IMG20260726175729.jpg", caption: "Photo 71" },
+    { image: "pictures/IMG20260726175731.jpg", caption: "Photo 72" },
+    { image: "pictures/IMG20260726175733.jpg", caption: "Photo 73" },
+    { image: "pictures/IMG20260726175738.jpg", caption: "Photo 74" },
+    { image: "pictures/IMG20260726175739.jpg", caption: "Photo 75" },
+    { image: "pictures/IMG20260919161817.jpg", caption: "Photo 76" },
+    { image: "pictures/IMG20260919161822.jpg", caption: "Photo 77" },
+    { image: "pictures/IMG20260919161836.jpg", caption: "Photo 78" },
+    { image: "pictures/IMG20260919161941.jpg", caption: "Photo 79" },
+    { image: "pictures/IMG20260919162116.jpg", caption: "Photo 80" },
+    { image: "pictures/IMG20260919162119.jpg", caption: "Photo 81" },
+    { image: "pictures/IMG20260919162224.jpg", caption: "Photo 82" },
+    { image: "pictures/IMG20260919162427.jpg", caption: "Photo 83" },
+    { image: "pictures/IMG20260919162459.jpg", caption: "Photo 84" },
+    { image: "pictures/IMG20260919162507.jpg", caption: "Photo 85" },
+    { image: "pictures/IMG20260919162645.jpg", caption: "Photo 86" },
+    { image: "pictures/IMG20260919162652.jpg", caption: "Photo 87" },
+    { image: "pictures/IMG20261015195447.jpg", caption: "Photo 88" },
+    { image: "pictures/IMG20261015195545.jpg", caption: "Photo 89" },
+    { image: "pictures/IMG20261015195558.jpg", caption: "Photo 90" },
+    { image: "pictures/IMG20261015195643.jpg", caption: "Photo 91" },
+    { image: "pictures/IMG20261015195709.jpg", caption: "Photo 92" },
+    { image: "pictures/Screenshot_2025-10-04-16-14-35-78_1c337646f29875672b5a61192b9010f9.jpg", caption: "Photo 93" },
+    { image: "pictures/Screenshot_2026-09-14-23-52-50-00_1c337646f29875672b5a61192b9010f9.jpg", caption: "Photo 94" },
+    { image: "pictures/Snapchat-1419391725.jpg", caption: "Photo 95" },
+    { image: "pictures/Snapchat-2050417309.jpg", caption: "Photo 96" }
+  ],
 
   // Calendar special dates ("MM-DD": "Note")
   calendarEvents: {
     "01-09": "A Date to Cherish\nOn this day, someone truly remarkable was born.",
     "01-19": "Two Unforgettable Days\nTime may move on, but the memories of these two days remain forever.",
     "01-20": "Two Unforgettable Days\nTime may move on, but the memories of these two days remain forever.",
-    "12-26": "Today — Celebrating Ammu ♡"
+    "12-26": "Today â€” Celebrating Ammu â™¡"
   }
 };
 
@@ -327,11 +421,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const infoRelease = document.getElementById("info-release");
       const infoDuration = document.getElementById("info-duration");
       if (infoTitle) infoTitle.textContent = track.title;
-      if (infoComposer) infoComposer.textContent = track.composer || "—";
-      if (infoSingers) infoSingers.textContent = track.singers || track.artist || "—";
-      if (infoRelease) infoRelease.textContent = track.releaseDate || "—";
+      if (infoComposer) infoComposer.textContent = track.composer || "â€”";
+      if (infoSingers) infoSingers.textContent = track.singers || track.artist || "â€”";
+      if (infoRelease) infoRelease.textContent = track.releaseDate || "â€”";
       if (infoDuration) {
-        infoDuration.textContent = Number.isFinite(audio.duration) ? formatTime(audio.duration) : (track.duration || "—");
+        infoDuration.textContent = Number.isFinite(audio.duration) ? formatTime(audio.duration) : (track.duration || "â€”");
       }
     }
 
@@ -392,7 +486,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setPlayingState(playing) {
       isPlaying = playing;
-      if (playPauseBtn) playPauseBtn.textContent = playing ? "❚❚" : "▶";
+      if (playPauseBtn) playPauseBtn.textContent = playing ? "âšâš" : "â–¶";
       if (playing && audio.src) {
         audio.play().catch(() => {});
       } else {
@@ -621,7 +715,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function initFloatingBackground() {
     const container = document.getElementById("floating-bg");
     if (!container) return;
-    const symbols = ["🌸", "♡", "✿", "❀"];
+    const symbols = ["ðŸŒ¸", "â™¡", "âœ¿", "â€"];
     const count = 14;
 
     for (let i = 0; i < count; i++) {
