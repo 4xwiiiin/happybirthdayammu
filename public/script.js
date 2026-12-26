@@ -69,6 +69,8 @@ const CONFIG = {
   // Calendar special dates ("MM-DD": "Note")
   calendarEvents: {
     "01-09": "A Date to Cherish\nOn this day, someone truly remarkable was born.",
+    "01-19": "Two Unforgettable Days\nTime may move on, but the memories of these two days remain forever.",
+    "01-20": "Two Unforgettable Days\nTime may move on, but the memories of these two days remain forever.",
     "12-26": "Today — Celebrating Ammu ♡"
   }
 };
