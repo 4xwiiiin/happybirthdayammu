@@ -287,7 +287,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     galleryGrid.querySelectorAll(".gallery-frame").forEach((frame) => {
       frame.addEventListener("click", () => {
-        openLightboxList(CONFIG.gallery, Number(frame.dataset.index));
+        openLightboxList(
+          CONFIG.gallery.map((g) => ({ thumb: g.thumb, image: g.image, alt: g.caption, caption: "" })),
+          Number(frame.dataset.index)
+        );
       });
     });
   }
@@ -652,8 +655,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const item = lightboxItems[lightboxIndex];
     if (!item) return;
     lightboxImg.src = item.image;
-    lightboxImg.alt = item.caption;
-    lightboxCaption.textContent = item.caption;
+    lightboxImg.alt = item.alt || item.caption || "";
+    lightboxCaption.textContent = item.caption || "";
+    lightboxCaption.hidden = !item.caption;
     if (lightboxPrev) lightboxPrev.disabled = lightboxIndex <= 0;
     if (lightboxNext) lightboxNext.disabled = lightboxIndex >= lightboxItems.length - 1;
   }
