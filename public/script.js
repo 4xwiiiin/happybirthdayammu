@@ -470,26 +470,19 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // Calendar
+    // Calendar (January 2027 only)
     const calGrid = document.getElementById("calendar-grid");
     const calMonthLabel = document.getElementById("cal-month-label");
     const calNote = document.getElementById("calendar-note");
-    const calPrevBtn = document.getElementById("cal-prev-btn");
-    const calNextBtn = document.getElementById("cal-next-btn");
 
     if (calGrid && calMonthLabel) {
-      const today = new Date();
-      let viewYear = today.getFullYear();
-      let viewMonth = today.getMonth();
-      let selectedKey = `${String(viewMonth + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-
-      const monthNames = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ];
+      const viewYear = 2027;
+      const viewMonth = 0; // January
+      const monthName = "January";
+      let selectedKey = null;
 
       function renderCalendar() {
-        calMonthLabel.textContent = `${monthNames[viewMonth]} ${viewYear}`;
+        calMonthLabel.textContent = `${monthName} ${viewYear}`;
         const firstDay = new Date(viewYear, viewMonth, 1).getDay();
         const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
         const cells = [];
@@ -499,22 +492,17 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         for (let d = 1; d <= daysInMonth; d++) {
-          const key = `${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-          const isToday =
-            d === today.getDate() &&
-            viewMonth === today.getMonth() &&
-            viewYear === today.getFullYear();
+          const key = `01-${String(d).padStart(2, "0")}`;
           const hasEvent = Boolean(CONFIG.calendarEvents?.[key]);
           const isSelected = key === selectedKey;
           const classes = [
             "calendar-day",
-            isToday ? "is-today" : "",
             hasEvent ? "has-event" : "",
             isSelected ? "selected" : ""
           ].filter(Boolean).join(" ");
 
           cells.push(
-            `<button type="button" class="${classes}" data-key="${key}" data-day="${d}" aria-label="${monthNames[viewMonth]} ${d}, ${viewYear}">${d}</button>`
+            `<button type="button" class="${classes}" data-key="${key}" data-day="${d}" aria-label="${monthName} ${d}, ${viewYear}">${d}</button>`
           );
         }
 
@@ -528,35 +516,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const note = CONFIG.calendarEvents?.[selectedKey];
             if (calNote) {
               calNote.textContent = note
-                ? `${monthNames[viewMonth]} ${btn.dataset.day}: ${note}`
-                : `${monthNames[viewMonth]} ${btn.dataset.day}, ${viewYear}`;
+                ? `${monthName} ${btn.dataset.day}: ${note}`
+                : `${monthName} ${btn.dataset.day}, ${viewYear}`;
             }
           });
         });
-
-        const initialNote = CONFIG.calendarEvents?.[selectedKey];
-        if (calNote && initialNote && Number(selectedKey.split("-")[0]) - 1 === viewMonth) {
-          calNote.textContent = `${monthNames[viewMonth]} ${Number(selectedKey.split("-")[1])}: ${initialNote}`;
-        }
       }
-
-      calPrevBtn?.addEventListener("click", () => {
-        viewMonth--;
-        if (viewMonth < 0) {
-          viewMonth = 11;
-          viewYear--;
-        }
-        renderCalendar();
-      });
-
-      calNextBtn?.addEventListener("click", () => {
-        viewMonth++;
-        if (viewMonth > 11) {
-          viewMonth = 0;
-          viewYear++;
-        }
-        renderCalendar();
-      });
 
       renderCalendar();
     }
