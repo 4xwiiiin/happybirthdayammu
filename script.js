@@ -68,6 +68,7 @@ const CONFIG = {
 
   // Calendar special dates ("MM-DD": "Note")
   calendarEvents: {
+    "01-09": "A Date to Cherish\nOn this day, someone truly remarkable was born.",
     "12-26": "Today — Celebrating Ammu ♡"
   }
 };
@@ -498,9 +499,14 @@ document.addEventListener("DOMContentLoaded", () => {
             btn.classList.add("selected");
             const note = CONFIG.calendarEvents?.[selectedKey];
             if (calNote) {
-              calNote.textContent = note
-                ? `${monthName} ${btn.dataset.day}: ${note}`
-                : `${monthName} ${btn.dataset.day}, ${viewYear}`;
+              if (note) {
+                const lines = note.split("\n");
+                calNote.innerHTML = lines.length > 1
+                  ? `<strong>${lines[0]}</strong><span>${lines.slice(1).join(" ")}</span>`
+                  : note;
+              } else {
+                calNote.textContent = `${monthName} ${btn.dataset.day}, ${viewYear}`;
+              }
             }
           });
         });

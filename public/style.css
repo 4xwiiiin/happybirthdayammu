@@ -1370,8 +1370,19 @@ button:focus-visible,
   color: var(--text-deep);
   text-align: center;
   min-height: 2.3rem;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.calendar-note strong {
+  font-style: normal;
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: #e62e3d;
 }
 
 /* ==========================================================================
