@@ -780,6 +780,7 @@ button:focus-visible,
 
 .final-message {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.5;
   color: #ffd6e0;
   background: rgba(255, 244, 238, 0.1);
