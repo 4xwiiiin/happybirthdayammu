@@ -57,7 +57,8 @@ const CONFIG = {
     { title: "Hey Minnale", artist: "Haricharan, Shweta Mohan", composer: "G. V. Prakash Kumar", singers: "Haricharan, Shweta Mohan", releaseDate: "Oct 4, 2024", duration: "3:35", src: "music/Haricharan, Shweta Mohan, Karthik Netha - Hey Minnale (From Amaran ) (Tamil).m4a" },
     { title: "Kannil Kannil", artist: "Vishal Chandrashekhar, K.S. Harisankar", composer: "Vishal Chandrashekhar", singers: "K. S. Harisankar, Sinduri Vishal", releaseDate: "Jul 18, 2022", duration: "3:40", src: "music/Vishal Chandrashekhar, K.S. Harisankar, Sinduri Vishal - Kannil Kannil.m4a" },
     { title: "Neela Maalaakhe", artist: "Jakes Bejoy, Keshav Vinod", composer: "Jakes Bejoy", singers: "Keshav Vinod, Jakes Bejoy", releaseDate: "Aug 2, 2019", duration: "4:00", src: "music/Jakes Bejoy, Keshav Vinod - Neela Maalaakhe.m4a" },
-    { title: "Thoominnal", artist: "Haricharan", composer: "Rahul Raj", singers: "Haricharan", releaseDate: "May 13, 2016", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" }
+    { title: "Thoominnal", artist: "Haricharan", composer: "Rahul Raj", singers: "Haricharan", releaseDate: "May 13, 2016", duration: "4:05", src: "music/Haricharan - Thoominnal.m4a" },
+    { title: "Innum Konjam Neram", artist: "A.R. Rahman, Vijay Prakash, Shweta Mohan", composer: "A. R. Rahman", singers: "Vijay Prakash, Shweta Mohan", releaseDate: "May 13, 2013", duration: "4:15", src: "music/A.R. Rahman, Vijay Prakash, Shweta Mohan, Kabilan - Innum Konjam Neram.m4a" }
   ],
 
   gallery: Array.from({ length: 54 }, (_, i) => ({
